@@ -1,0 +1,213 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | AKTU Syllabus Portal</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .auth-section {
+            min-height: 85vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px 15px;
+            background: #f1f5f9;
+        }
+
+        .auth-card {
+            width: 100%;
+            max-width: 430px;
+            background: white;
+            padding: 35px;
+            border-radius: 16px;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+        }
+
+        .auth-card h1 {
+            text-align: center;
+            color: #1e3a8a;
+            margin-bottom: 10px;
+        }
+
+        .auth-subtitle {
+            text-align: center;
+            color: #64748b;
+            margin-bottom: 25px;
+        }
+
+        .auth-card label {
+            display: block;
+            margin: 15px 0 7px;
+            font-weight: 600;
+        }
+
+        .auth-card input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            outline: none;
+            font-size: 15px;
+        }
+
+        .auth-card input:focus {
+            border-color: #2563eb;
+        }
+
+        .auth-btn {
+            width: 100%;
+            padding: 13px;
+            margin-top: 22px;
+            border: none;
+            border-radius: 8px;
+            background: #2563eb;
+            color: white;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .auth-btn:hover {
+            background: #1e40af;
+        }
+
+        .auth-switch {
+            text-align: center;
+            margin-top: 20px;
+            color: #64748b;
+        }
+
+        .auth-switch span {
+            color: #2563eb;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        #authMessage {
+            margin-top: 15px;
+            text-align: center;
+            font-size: 14px;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+<section class="auth-section">
+
+    <div class="auth-card">
+
+        <h1 id="formTitle">Welcome Back!</h1>
+
+        <p class="auth-subtitle" id="formSubtitle">
+            Login to access your AKTU study materials.
+        </p>
+
+        <form id="signupForm" class="hidden">
+
+            <label>Full Name</label>
+            <input type="text" id="signupName"
+                   placeholder="Enter your name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="signupEmail"
+                   placeholder="Enter your email" required>
+
+          <input type="password" id="signupPassword"
+       placeholder="Create password"
+       minlength="8"
+       pattern="(?=.*[A-Z])(?=.*[0-9])(?=.*[@#$!]).{8,}"
+       title="Password must contain 8 characters, one uppercase letter, one digit and one special character (@ # $ !)"
+       required>
+
+       <small style="color: #64748b;">
+    Minimum 8 characters, 1 uppercase letter,
+    1 digit and 1 special character (@ # $ !).
+</small>
+           <input type="password" id="confirmPassword"
+       placeholder="Confirm password"
+       minlength="8"
+       required>
+            <button type="submit" class="auth-btn">
+                Create Account
+            </button>
+
+        </form>
+
+        <form id="loginForm">
+
+            <label>Email Address</label>
+            <input type="email" id="loginEmail"
+                   placeholder="Enter your email" required>
+
+            <label>Password</label>
+            <input type="password" id="loginPassword"
+                   placeholder="Enter your password" required>
+
+            <button type="submit" class="auth-btn">
+                Login
+            </button>
+
+        </form>
+
+        <p class="auth-switch" id="loginSwitch">
+            Don't have an account?
+            <span id="showSignup">Sign Up</span>
+        </p>
+
+        <p class="auth-switch hidden" id="signupSwitch">
+            Already have an account?
+            <span id="showLogin">Login</span>
+        </p>
+
+        <p id="authMessage"></p>
+
+    </div>
+
+</section>
+
+<script>
+
+    const loginForm = document.getElementById("loginForm");
+    const signupForm = document.getElementById("signupForm");
+
+    const formTitle = document.getElementById("formTitle");
+    const formSubtitle = document.getElementById("formSubtitle");
+
+    document.getElementById("showSignup").onclick = function () {
+
+        loginForm.classList.add("hidden");
+        signupForm.classList.remove("hidden");
+
+        document.getElementById("loginSwitch").classList.add("hidden");
+        document.getElementById("signupSwitch").classList.remove("hidden");
+
+        formTitle.textContent = "Create Account";
+        formSubtitle.textContent = "Join AKTU Syllabus Portal";
+
+    };
+
+    document.getElementById("showLogin").onclick = function () {
+
+        signupForm.classList.add("hidden");
+        loginForm.classList.remove("hidden");
+
+        document.getElementById("signupSwitch").classList.add("hidden");
+        document.getElementById("loginSwitch").classList.remove("hidden");
+
+        formTitle.textContent = "Welcome Back!";
+        formSubtitle.textContent = "Login to access your study materials.";
+
+    };
+
+</script>
+
+</body>
+</html>
