@@ -11,112 +11,378 @@
 <body>
 
     <!-- Website content will come here -->
-     <!-- Navbar -->
-<header>
+  
+<!-- Navbar -->
+<header class="main-header">
+    <nav class="navbar">
 
-    <nav>
-
-        <div class="logo">
+        <a href="index.html" class="logo">
             AKTU <span>Portal</span>
-        </div>
+        </a>
 
-        <ul>
-            <li><a href="index.html">Home</a></li>
+        <ul class="nav-links">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="#years">Syllabus</a></li>
+            <li><a href="#resources">Resources</a></li>
             <li><a href="#about">About</a></li>
-            <li><a href="login.html">Login</a></li>
             <li><a href="contact.html">Contact</a></li>
-            <li><a href="email.html">Email</a></li>
+            <li><a href="login.html" class="login-btn">Login</a></li>
         </ul>
 
     </nav>
-
 </header>
+
+
 <!-- Hero Section -->
 <section class="hero">
 
     <div class="hero-content">
 
-        <h1>
-            Your Complete
-            <span>AKTU B.Tech Syllabus</span>
-            Portal
-        </h1>
+        <div class="hero-text">
+            <span class="hero-tag">AKTU B.Tech • Student Resources</span>
 
-        <p>
-            Access your complete academic syllabus
-            semester-wise and subject-wise.
-            Everything you need for your B.Tech journey
-            in one place.
-        </p>
+            <h1>
+                Your Complete
+                <span>AKTU Syllabus</span>
+                Portal
+            </h1>
 
-        <a href="#years" class="hero-btn">
-            Explore Syllabus
-        </a>
+            <p>
+                Explore your B.Tech syllabus year-wise,
+                semester-wise and subject-wise.
+                Access organized study materials and PDF resources
+                in one place.
+            </p>
+
+            <a href="#years" class="hero-btn">
+                Browse Syllabus →
+            </a>
+        </div>
+
+        <div class="hero-overview">
+
+            <span class="overview-label">ACADEMIC RESOURCES</span>
+
+            <h2>Everything you need for your B.Tech journey.</h2>
+
+            <div class="overview-item">
+                <span>01</span>
+                <div>
+                    <h3>4 Academic Years</h3>
+                    <p>Complete year-wise organization</p>
+                </div>
+            </div>
+
+            <div class="overview-item">
+                <span>02</span>
+                <div>
+                    <h3>Semester-wise Syllabus</h3>
+                    <p>Easy access to every semester</p>
+                </div>
+            </div>
+
+            <div class="overview-item">
+                <span>03</span>
+                <div>
+                    <h3>Subject PDF Resources</h3>
+                    <p>View and download study materials</p>
+                </div>
+            </div>
+
+        </div>
 
     </div>
 
 </section>
-<!-- Academic Years -->
-<section class="years" id="years">
 
-    <h2>Select Your Academic Year</h2>
 
-    <p>Choose your year to explore the syllabus.</p>
+<!-- Academic Year Section -->
 
-    <div class="year-container">
+<section class="academic-section" id="years">
 
-        <div class="year-card">
-            <h3>1st Year</h3>
-            <p>Explore First Year Syllabus</p>
-            <a href="years/first-year.html">Explore</a>
+    <div class="academic-heading">
+        <h2>Explore AKTU B.Tech Syllabus</h2>
+        <p>Select your academic year to explore subjects and semesters.</p>
+    </div>
+
+    <div class="academic-layout">
+
+        <!-- Left Sidebar -->
+
+        <div class="year-sidebar">
+
+            <h3>Academic Years</h3>
+
+            <button class="year-tab" data-year="first">
+                <span>01</span>
+                <div>
+                    <h4>First Year</h4>
+                    <p>Year 1</p>
+                </div>
+            </button>
+
+            <button class="year-tab" data-year="second">
+                <span>02</span>
+                <div>
+                    <h4>Second Year</h4>
+                    <p>Year 2</p>
+                </div>
+            </button>
+
+            <button class="year-tab" data-year="third">
+                <span>03</span>
+                <div>
+                    <h4>Third Year</h4>
+                    <p>Year 3</p>
+                </div>
+            </button>
+
+            <button class="year-tab active" data-year="fourth">
+                <span>04</span>
+                <div>
+                    <h4>Fourth Year</h4>
+                    <p>Year 4</p>
+                </div>
+            </button>
+
         </div>
 
-        <div class="year-card">
-            <h3>2nd Year</h3>
-            <p>Explore Second Year Syllabus</p>
-            <a href="years/second-year.html">Explore</a>
-        </div>
 
-        <div class="year-card">
-            <h3>3rd Year</h3>
-            <p>Explore Third Year Syllabus</p>
-            <a href="years/third-year.html">Explore</a>
-        </div>
+        <!-- Right Content -->
 
-        <div class="year-card">
-            <h3>4th Year</h3>
-            <p>Explore Fourth Year Syllabus</p>
-            <a href="years/fourth-year.html">Explore</a>
+        <div class="year-content">
+
+            <!-- First Year -->
+
+            <div class="year-panel" data-panel="first" hidden>
+
+                <span class="panel-label">B.TECH • YEAR 1</span>
+
+                <h2>First Year</h2>
+
+                <p>Explore your first-year B.Tech syllabus.</p>
+
+                <div class="semester-grid">
+
+                    <a href="semesters/first-year-odd.html" class="semester-card">
+                        <h3>Semester I</h3>
+                        <p>Odd Semester</p>
+                        <span>Explore Syllabus →</span>
+                    </a>
+
+                    <a href="semesters/first-year-even.html" class="semester-card">
+                        <h3>Semester II</h3>
+                        <p>Even Semester</p>
+                        <span>Explore Syllabus →</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Second Year -->
+
+            <div class="year-panel" data-panel="second" hidden>
+
+                <span class="panel-label">B.TECH • YEAR 2</span>
+
+                <h2>Second Year</h2>
+
+                <p>Explore your second-year B.Tech syllabus.</p>
+
+                <div class="semester-grid">
+
+                    <a href="semesters/second-year-odd.html" class="semester-card">
+                        <h3>Semester III</h3>
+                        <p>Odd Semester</p>
+                        <span>Explore Syllabus →</span>
+                    </a>
+
+                    <a href="semesters/second-year-even.html" class="semester-card">
+                        <h3>Semester IV</h3>
+                        <p>Even Semester</p>
+                        <span>Explore Syllabus →</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Third Year -->
+
+            <div class="year-panel" data-panel="third" hidden>
+
+                <span class="panel-label">B.TECH • YEAR 3</span>
+
+                <h2>Third Year</h2>
+
+                <p>Explore your third-year B.Tech syllabus.</p>
+
+                <div class="semester-grid">
+
+                    <a href="semesters/third-year-odd.html" class="semester-card">
+                        <h3>Semester V</h3>
+                        <p>Odd Semester</p>
+                        <span>Explore Syllabus →</span>
+                    </a>
+
+                    <a href="semesters/third-year-even.html" class="semester-card">
+                        <h3>Semester VI</h3>
+                        <p>Even Semester</p>
+                        <span>Explore Syllabus →</span>
+                    </a>
+
+                </div>
+
+            </div>
+
+
+            <!-- Fourth Year -->
+
+            <div class="year-panel" data-panel="fourth">
+
+                <span class="panel-label">B.TECH • YEAR 4</span>
+
+                <h2>Fourth Year</h2>
+
+                <p>
+                    Explore advanced subjects, electives and
+                    syllabus for your final academic year.
+                </p>
+
+                <div class="semester-grid">
+
+                    <a href="semesters/fourth-year-odd.html" class="semester-card">
+                        <h3>Semester VII</h3>
+                        <p>Odd Semester</p>
+                        <span>Explore Syllabus →</span>
+                    </a>
+
+                    <a href="semesters/fourth-year-even.html" class="semester-card">
+                        <h3>Semester VIII</h3>
+                        <p>Even Semester</p>
+                        <span>Explore Syllabus →</span>
+                    </a>
+
+                </div>
+
+            </div>
+
         </div>
 
     </div>
 
 </section>
+
+<!-- Student Resources Section -->
+<section class="resources-section" id="resources">
+
+    <div class="resources-heading">
+        <span>LEARNING RESOURCES</span>
+        <h2>Everything You Need to Study Better</h2>
+        <p>Access useful academic resources for your B.Tech journey.</p>
+    </div>
+
+    <div class="resources-container">
+
+        <div class="resource-card">
+            <div class="resource-icon">📚</div>
+            <h3>Study Materials</h3>
+            <p>Find organized study materials for your semester subjects.</p>
+            <a href="#">Explore Materials →</a>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">📝</div>
+            <h3>Previous Year Papers</h3>
+            <p>Practice with previous year question papers for exam preparation.</p>
+            <a href="#">View Question Papers →</a>
+        </div>
+
+        <div class="resource-card">
+            <div class="resource-icon">📖</div>
+            <h3>Notes & PDFs</h3>
+            <p>Access subject-wise notes and PDF study resources.</p>
+            <a href="#">Explore Notes →</a>
+        </div>
+
+    </div>
+</section>
+
 <!-- About Section -->
 <section class="about" id="about">
 
-    <h2>About Our Portal</h2>
+    <div class="about-content">
 
-    <p>
-        AKTU B.Tech Syllabus Portal is designed to help
-        students access their complete syllabus in one place.
+        <div class="about-text">
+            <span class="about-tag">ABOUT OUR PLATFORM</span>
 
-        Students can explore academic years, semesters
-        and individual subjects easily.
-    </p>
+            <h2>Making B.Tech Learning Simple and Organized</h2>
+
+            <p>
+                AKTU B.Tech Syllabus Portal is a student-focused
+                platform designed to make academic resources
+                easily accessible.
+            </p>
+
+            <p>
+                Explore year-wise syllabi, semester-wise subjects,
+                study materials and PDF resources — all organized
+                in one place.
+            </p>
+        </div>
+
+        <div class="about-highlight">
+            <div class="highlight-item">
+                <h3>04</h3>
+                <p>Academic Years</p>
+            </div>
+
+            <div class="highlight-item">
+                <h3>08</h3>
+                <p>Semesters</p>
+            </div>
+
+            <div class="highlight-item">
+                <h3>01</h3>
+                <p>Learning Platform</p>
+            </div>
+        </div>
+
+    </div>
 
 </section>
 
 
+
 <!-- Footer -->
-<footer>
+<footer class="footer">
+    <div class="footer-content">
 
-    <p>
-        © 2026 AKTU B.Tech Syllabus Portal.
-        All Rights Reserved.
-    </p>
+        <div class="footer-brand">
+            <h2>AKTU <span>Portal</span></h2>
+            <p>
+                Your one-stop platform for AKTU B.Tech
+                syllabus and academic resources.
+            </p>
+        </div>
 
+        <div class="footer-links">
+            <h3>Quick Links</h3>
+            <a href="#years">Explore Syllabus</a>
+            <a href="#resources">Student Resources</a>
+            <a href="#about">About Us</a>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 AKTU B.Tech Syllabus Portal. All Rights Reserved.</p>
+    </div>
 </footer>
+
 <script src="js/script.js"></script>
 </body>
 
