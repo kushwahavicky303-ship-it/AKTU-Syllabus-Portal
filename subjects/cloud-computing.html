@@ -42,10 +42,10 @@
 
         <div class="pdf-buttons">
             <a href="../pdfs/cloud-computing/unit-1/AKTU_Cloud_Computing_Unit1.pdf"
-               class="pdf-link" target="_blank">👁 View PDF</a>
+               class="pdf-link protected-link" target="_blank">👁 View PDF</a>
 
             <a href="../pdfs/cloud-computing/unit-1/AKTU_Cloud_Computing_Unit1.pdf"
-               class="pdf-link" download>📥 Download PDF</a>
+               class="pdf-link protected-link" download>📥 Download PDF</a>
         </div>
     </div>
 </details>
@@ -69,10 +69,10 @@
 
         <div class="pdf-buttons">
             <a href="../pdfs/cloud-computing/unit-2/AKTU_Cloud_Computing_Unit2.pdf"
-               class="pdf-link" target="_blank">👁 View PDF</a>
+               class="pdf-link protected-link" target="_blank">👁 View PDF</a>
 
             <a href="../pdfs/cloud-computing/unit-2/AKTU_Cloud_Computing_Unit2.pdf"
-               class="pdf-link" download>📥 Download PDF</a>
+               class="pdf-link protected-link" download>📥 Download PDF</a>
         </div>
     </div>
 </details>
@@ -98,10 +98,10 @@
 
         <div class="pdf-buttons">
             <a href="../pdfs/cloud-computing/unit-3/AKTU_Cloud_Computing_Unit3.pdf"
-               class="pdf-link" target="_blank">👁 View PDF</a>
+               class="pdf-link protected-link" target="_blank">👁 View PDF</a>
 
             <a href="../pdfs/cloud-computing/unit-3/AKTU_Cloud_Computing_Unit3.pdf"
-               class="pdf-link" download>📥 Download PDF</a>
+               class="pdf-link protected-link" download>📥 Download PDF</a>
         </div>
     </div>
 </details>
@@ -126,10 +126,10 @@
 
         <div class="pdf-buttons">
             <a href="../pdfs/cloud-computing/unit-4/AKTU_Cloud_Computing_Unit4.pdf"
-               class="pdf-link" target="_blank">👁 View PDF</a>
+               class="pdf-link protected-link" target="_blank">👁 View PDF</a>
 
             <a href="../pdfs/cloud-computing/unit-4/AKTU_Cloud_Computing_Unit4.pdf"
-               class="pdf-link" download>📥 Download PDF</a>
+               class="pdf-link protected-link" download>📥 Download PDF</a>
         </div>
     </div>
 </details>
@@ -151,12 +151,12 @@
             <li>Future of Federation</li>
         </ul>
 
-        <div class="pdf-buttons">
+        <div class="pdf-link protected-link">
             <a href="../pdfs/cloud-computing/unit-5/AKTU_Cloud_Computing_Unit5.pdf"
                class="pdf-link" target="_blank">👁 View PDF</a>
 
             <a href="../pdfs/cloud-computing/unit-5/AKTU_Cloud_Computing_Unit5.pdf"
-               class="pdf-link" download>📥 Download PDF</a>
+               class="pdf-link protected-link" download>📥 Download PDF</a>
         </div>
     </div>
 </details>
@@ -169,6 +169,32 @@
     <footer>
         <p>© 2026 AKTU B.Tech Syllabus Portal. All Rights Reserved.</p>
     </footer>
+
+
+<script type="module">
+import { auth } from "../js/firebase.js";
+
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const protectedLinks = document.querySelectorAll(".protected-link");
+
+onAuthStateChanged(auth, (user) => {
+    protectedLinks.forEach((link) => {
+        link.addEventListener("click", (event) => {
+            if (!user) {
+                event.preventDefault();
+                alert("Please login first to access PDF notes.");
+                window.location.href = "../login.html";
+            }
+        });
+    });
+});
+</script>
+</body>
+</html>
+
 
 </body>
 </html>

@@ -40,13 +40,15 @@
                 <li>Agent architecture</li>
                 <li>Problem-solving agents</li>
             </ul>
-           <div class="pdf-buttons">
+         
+<div class="pdf-link protected-link">
     <a href="../pdfs/artificial-intelligence/unit-1/AI-Unit-1-Complete-Notes.pdf"
-       class="pdf-link" target="_blank">👁 View PDF</a>
+       class="pdf-link protected-link" target="_blank">👁 View PDF</a>
 
     <a href="../pdfs/artificial-intelligence/unit-1/AI-Unit-1-Complete-Notes.pdf"
-       class="pdf-link" download>📥 Download PDF</a>
+       class="pdf-link protected-link" download>📥 Download PDF</a>
 </div>
+
         </div>
     </details>
 
@@ -63,7 +65,8 @@
                 <li>Constraint Satisfaction Problems</li>
                 <li>Min-Max and Alpha-Beta Pruning</li>
             </ul>
-           <div class="pdf-buttons">
+         
+<div class="pdf-link protected-link">
     <a href="../pdfs/artificial-intelligence/unit-2/AI-Unit-2-Search-Techniques-Complete-Notes.pdf"
        class="pdf-link" target="_blank">👁 View PDF</a>
 
@@ -84,7 +87,7 @@
                 <li>Logic Programming using Prolog</li>
                 <li>Forward and Backward Chaining</li>
                 <li>Resolution</li>
-           <div class="pdf-buttons">
+           <div class="pdf-link protected-link">
     <a href="../pdfs/artificial-intelligence/unit-2/AI-Unit-2-Search-Techniques-Complete-Notes.pdf"
        class="pdf-link" target="_blank">👁 View PDF</a>
 
@@ -106,7 +109,7 @@
                 <li>Backpropagation</li>
                 <li>Supervised and Unsupervised Learning</li>
             </ul>
-          <div class="pdf-buttons">
+          <div class="pdf-link protected-link">
     <a href="../pdfs/artificial-intelligence/unit-2/AI-Unit-2-Search-Techniques-Complete-Notes.pdf"
        class="pdf-link" target="_blank">👁 View PDF</a>
 
@@ -129,7 +132,7 @@
                 <li>Multi-agent Systems</li>
                 <li>Explainable AI (XAI)</li>
             </ul>
-           <div class="pdf-buttons">
+           <div class="pdf-link protected-link">
     <a href="../pdfs/artificial-intelligence/unit-2/AI-Unit-2-Search-Techniques-Complete-Notes.pdf"
        class="pdf-link" target="_blank">👁 View PDF</a>
 
@@ -143,5 +146,29 @@
 
     </section>
 
+
+<script type="module">
+import { auth } from "../js/firebase.js";
+
+import {
+    onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const protectedLinks = document.querySelectorAll(".protected-link");
+
+onAuthStateChanged(auth, (user) => {
+    protectedLinks.forEach((link) => {
+        link.addEventListener("click", (event) => {
+            if (!user) {
+                event.preventDefault();
+
+                alert("Please login first to access PDF notes.");
+
+                window.location.href = "../login.html";
+            }
+        });
+    });
+});
+</script>
 </body>
 </html>

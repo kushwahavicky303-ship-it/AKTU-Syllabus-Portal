@@ -12,6 +12,7 @@
 
     <!-- Website content will come here -->
   
+
 <!-- Navbar -->
 <header class="main-header">
     <nav class="navbar">
@@ -26,11 +27,25 @@
             <li><a href="#resources">Resources</a></li>
             <li><a href="#about">About</a></li>
             <li><a href="contact.html">Contact</a></li>
-            <li><a href="login.html" class="login-btn">Login</a></li>
+
+            <li id="loginNav">
+                <a href="login.html" class="login-btn">Login</a>
+            </li>
+
+            <li id="userNav" style="display: none;">
+                <span id="welcomeUser"></span>
+            </li>
+
+            <li id="logoutNav" style="display: none;">
+                <button id="logoutBtn" class="login-btn" type="button">
+                    Logout
+                </button>
+            </li>
         </ul>
 
     </nav>
 </header>
+
 
 
 <!-- Hero Section -->
@@ -384,6 +399,52 @@
 </footer>
 
 <script src="js/script.js"></script>
+
+
+<script type="module">
+import { auth } from "./js/firebase.js";
+
+import {
+    onAuthStateChanged,
+    signOut
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+const loginNav = document.getElementById("loginNav");
+const userNav = document.getElementById("userNav");
+const logoutNav = document.getElementById("logoutNav");
+const welcomeUser = document.getElementById("welcomeUser");
+const logoutBtn = document.getElementById("logoutBtn");
+
+// Check login status
+onAuthStateChanged(auth, (user) => {
+    if (user) {
+        loginNav.style.display = "none";
+        userNav.style.display = "list-item";
+        logoutNav.style.display = "list-item";
+
+        welcomeUser.textContent =
+            "Welcome, " + (user.displayName || user.email);
+    } else {
+        loginNav.style.display = "list-item";
+        userNav.style.display = "none";
+        logoutNav.style.display = "none";
+    }
+});
+
+// Logout
+logoutBtn.addEventListener("click", async () => {
+    try {
+        await signOut(auth);
+        alert("You have been logged out successfully!");
+        window.location.href = "index.html";
+    } catch (error) {
+        alert("Logout failed: " + error.message);
+    }
+});
+</script>
+</body>
+</html>
+
 </body>
 
 </html>

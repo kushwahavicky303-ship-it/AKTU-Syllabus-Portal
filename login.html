@@ -173,39 +173,118 @@
 
 </section>
 
-<script>
+<script type="module">
 
-    const loginForm = document.getElementById("loginForm");
-    const signupForm = document.getElementById("signupForm");
+    
+import { auth } from "./js/firebase.js";
 
-    const formTitle = document.getElementById("formTitle");
-    const formSubtitle = document.getElementById("formSubtitle");
+import {
+    createUserWithEmailAndPassword,
+    signInWithEmailAndPassword,
+    updateProfile
+} from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
 
-    document.getElementById("showSignup").onclick = function () {
+const loginForm = document.getElementById("loginForm");
+const signupForm = document.getElementById("signupForm");
 
-        loginForm.classList.add("hidden");
-        signupForm.classList.remove("hidden");
+const formTitle = document.getElementById("formTitle");
+const formSubtitle = document.getElementById("formSubtitle");
+const authMessage = document.getElementById("authMessage");
 
-        document.getElementById("loginSwitch").classList.add("hidden");
-        document.getElementById("signupSwitch").classList.remove("hidden");
+// Switch to Signup
+document.getElementById("showSignup").onclick = function () {
+    loginForm.classList.add("hidden");
+    signupForm.classList.remove("hidden");
 
-        formTitle.textContent = "Create Account";
-        formSubtitle.textContent = "Join AKTU Syllabus Portal";
+    document.getElementById("loginSwitch").classList.add("hidden");
+    document.getElementById("signupSwitch").classList.remove("hidden");
 
-    };
+    formTitle.textContent = "Create Account";
+    formSubtitle.textContent = "Join AKTU Syllabus Portal";
+    authMessage.textContent = "";
+};
 
-    document.getElementById("showLogin").onclick = function () {
+// Switch to Login
+document.getElementById("showLogin").onclick = function () {
+    signupForm.classList.add("hidden");
+    loginForm.classList.remove("hidden");
 
-        signupForm.classList.add("hidden");
-        loginForm.classList.remove("hidden");
+    document.getElementById("signupSwitch").classList.add("hidden");
+    document.getElementById("loginSwitch").classList.remove("hidden");
 
-        document.getElementById("signupSwitch").classList.add("hidden");
-        document.getElementById("loginSwitch").classList.remove("hidden");
+    formTitle.textContent = "Welcome Back!";
+    formSubtitle.textContent = "Login to access your study materials.";
+    authMessage.textContent = "";
+};
 
-        formTitle.textContent = "Welcome Back!";
-        formSubtitle.textContent = "Login to access your study materials.";
+// Signup
+signupForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
 
-    };
+    const name = document.getElementById("signupName").value.trim();
+    const email = document.getElementById("signupEmail").value.trim();
+    const password = document.getElementById("signupPassword").value;
+    const confirmPassword = document.getElementById("confirmPassword").value;
+
+    const passwordPattern = /^(?=.*[A-Z])(?=.*\d)(?=.*[@#$!]).{8,}$/;
+
+    if (!passwordPattern.test(password)) {
+        authMessage.textContent =
+            "Password must have 8 characters, uppercase, digit and special character (@ # $ !).";
+        return;
+    }
+
+    if (password !== confirmPassword) {
+        authMessage.textContent = "Passwords do not match!";
+        return;
+    }
+
+    try {
+        authMessage.textContent = "Creating your account...";
+
+        const userCredential = await createUserWithEmailAndPassword(
+            auth, email, password
+        );
+
+        await updateProfile(userCredential.user, {
+            displayName: name
+        });
+
+        alert("Welcome! Your account has been created successfully.");
+
+        window.location.href = "index.html?welcome=1";
+
+    } catch (error) {
+        authMessage.textContent = error.message;
+    }
+});
+
+// Login
+loginForm.addEventListener("submit", async function (e) {
+    e.preventDefault();
+
+    const email = document.getElementById("loginEmail").value.trim();
+    const password = document.getElementById("loginPassword").value;
+
+    try {
+        authMessage.textContent = "Logging in...";
+
+        await signInWithEmailAndPassword(auth, email, password);
+
+        alert("Welcome! You are successfully logged in.");
+
+        window.location.href = "index.html?welcome=1";
+
+    } catch (error) {
+        if (error.code === "auth/invalid-credential") {
+            authMessage.textContent = "Incorrect email or password.";
+        } else if (error.code === "auth/invalid-email") {
+            authMessage.textContent = "Please enter a valid email.";
+        } else {
+            authMessage.textContent = error.message;
+        }
+    }
+});
 
 </script>
 
