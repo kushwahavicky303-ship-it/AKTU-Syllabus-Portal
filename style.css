@@ -1,3 +1,4 @@
+
 /* Universal Selector */
 * {
     margin: 0;
@@ -13,7 +14,6 @@ body {
 }
 
 /* Navbar */
-
 header {
     background-color: #102744;
     padding: 18px 8%;
@@ -33,7 +33,6 @@ nav {
 }
 
 /* Navbar Links */
-
 .nav-links {
     display: flex;
     align-items: center;
@@ -69,8 +68,6 @@ nav {
     color: #102744;
 }
 
-
-
 .logo {
     color: white;
     font-size: 25px;
@@ -99,7 +96,6 @@ nav ul li a:hover {
 }
 
 /* Hero Section */
-
 .hero {
     background: linear-gradient(120deg, #102744, #1e4d80);
     color: white;
@@ -162,9 +158,7 @@ nav ul li a:hover {
     transform: translateY(-3px);
 }
 
-
 /* Academic Years */
-
 .years {
     padding: 80px 8%;
     text-align: center;
@@ -234,27 +228,22 @@ nav ul li a:hover {
     background: #2563a6;
 }
 
-
 /* Footer */
-
 footer {
     background-color: #142d4e;
     color: white;
     text-align: center;
     padding: 22px;
 }
+
 /* Responsive Design */
-
 @media (max-width: 900px) {
-
     .year-container {
         grid-template-columns: repeat(2, 1fr);
     }
-
 }
 
 @media (max-width: 600px) {
-
     nav {
         flex-direction: column;
         gap: 20px;
@@ -273,7 +262,6 @@ footer {
     .year-container {
         grid-template-columns: 1fr;
     }
-
 }
 
 /* Semester Header */
@@ -367,10 +355,7 @@ footer {
     }
 }
 
-/* ============================= */
-/* SUBJECT SYLLABUS UNIT STYLING  */
-/* ============================= */
-
+/* SUBJECT SYLLABUS UNIT STYLING */
 .units-container {
     width: 85%;
     max-width: 1000px;
@@ -389,7 +374,6 @@ footer {
 }
 
 /* Unit Heading */
-
 .unit-card summary {
     font-size: 18px;
     font-weight: bold;
@@ -399,7 +383,6 @@ footer {
 }
 
 /* Unit Topics */
-
 .unit-card ul {
     margin-top: 15px;
     padding-left: 25px;
@@ -413,7 +396,6 @@ footer {
 }
 
 /* Open Unit Styling */
-
 .unit-card[open] {
     border-left: 5px solid #007bff;
 }
@@ -423,9 +405,7 @@ footer {
 }
 
 /* Mobile Responsive */
-
 @media (max-width: 768px) {
-
     .units-container {
         width: 92%;
     }
@@ -441,10 +421,9 @@ footer {
     .unit-card ul li {
         font-size: 14px;
     }
-
 }
-/* PDF LINKS */
 
+/* PDF LINKS */
 .pdf-links {
     display: flex;
     gap: 15px;
@@ -476,7 +455,6 @@ footer {
 }
 
 /* Hero Overview Card */
-
 .hero-overview {
     background: rgba(255, 255, 255, 0.12);
     border: 1px solid rgba(255, 255, 255, 0.25);
@@ -528,7 +506,6 @@ footer {
 }
 
 /* Academic Year Section */
-
 .academic-section {
     padding: 80px 8%;
     background: #f5f7fb;
@@ -551,8 +528,6 @@ footer {
 }
 
 /* Main Layout */
-
-
 .academic-layout {
     max-width: 1200px;
     margin: auto;
@@ -564,7 +539,6 @@ footer {
 }
 
 /* Left Sidebar */
-
 .year-sidebar {
     position: sticky;
     position: -webkit-sticky;
@@ -628,7 +602,6 @@ footer {
 }
 
 /* Right Content */
-
 .year-content {
     background: white;
     padding: 35px;
@@ -658,7 +631,6 @@ footer {
 }
 
 /* Semester Cards */
-
 .semester-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -700,15 +672,12 @@ footer {
 }
 
 /* Hide inactive year panels */
-
 .year-panel[hidden] {
     display: none;
 }
 
 /* Responsive Design */
-
 @media (max-width: 800px) {
-
     .academic-layout {
         grid-template-columns: 1fr;
     }
@@ -726,11 +695,9 @@ footer {
     .year-tab {
         margin-bottom: 0;
     }
-
 }
 
 @media (max-width: 500px) {
-
     .academic-section {
         padding: 55px 5%;
     }
@@ -746,7 +713,6 @@ footer {
     .academic-heading h2 {
         font-size: 27px;
     }
-
 }
 
 /* Sticky Academic Year Sidebar */
@@ -1001,7 +967,6 @@ footer {
 }
 
 /* Navbar Responsive */
-
 @media (max-width: 768px) {
     header {
         padding: 16px 5%;
@@ -1024,9 +989,7 @@ footer {
 }
 
 /* Fix Hero Section on Mobile */
-
 @media (max-width: 768px) {
-
     .hero-content {
         grid-template-columns: minmax(0, 1fr) !important;
         gap: 30px;
@@ -1052,9 +1015,7 @@ footer {
     }
 }
 
-
 /* Modern Subject Cards */
-
 .subjects-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -1115,7 +1076,6 @@ footer {
 }
 
 /* Responsive Subject Cards */
-
 @media (max-width: 900px) {
     .subjects-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1129,7 +1089,6 @@ footer {
 }
 
 /* Artificial Intelligence Subject Page */
-
 .units-container {
     max-width: 1100px;
     margin: 35px auto;
@@ -1172,7 +1131,6 @@ footer {
 }
 
 /* Expandable Unit Cards */
-
 .unit-card summary {
     color: #142d4e;
     font-size: 19px;
@@ -1209,6 +1167,7 @@ footer {
     color: #64748b;
     line-height: 1.7;
 }
+
 .pdf-link {
     display: inline-block;
     margin-top: 18px;
@@ -1226,8 +1185,8 @@ footer {
     background: #0284c7;
     color: white;
 }
-/* Departmental Elective Responsive Design */
 
+/* Departmental Elective Responsive Design */
 @media (max-width: 900px) {
     .subjects-grid {
         grid-template-columns: repeat(2, 1fr);
@@ -1239,5 +1198,56 @@ footer {
         grid-template-columns: 1fr;
         gap: 18px;
         padding: 0 15px;
+    }
+}
+
+/* Statistics Section */
+.statistics-section {
+    padding: 35px 8%;
+    background: #f8fafc;
+}
+
+.statistics-container {
+    max-width: 750px;
+    margin: auto;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.stat-card {
+    background: #ffffff;
+    padding: 22px 18px;
+    text-align: center;
+    border-radius: 12px;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+    transition: transform 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-4px);
+}
+
+.stat-icon {
+    font-size: 27px;
+    margin-bottom: 8px;
+}
+
+.stat-card h2 {
+    font-size: 30px;
+    color: #2563eb;
+    margin-bottom: 6px;
+}
+
+.stat-card p {
+    font-size: 14px;
+    color: #64748b;
+    font-weight: 500;
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+    .statistics-container {
+        grid-template-columns: 1fr;
     }
 }

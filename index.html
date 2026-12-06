@@ -31,11 +31,6 @@
             <li id="loginNav">
                 <a href="login.html" class="login-btn">Login</a>
             </li>
-
-            <li id="userNav" style="display: none;">
-                <span id="welcomeUser"></span>
-            </li>
-
             <li id="logoutNav" style="display: none;">
                 <button id="logoutBtn" class="login-btn" type="button">
                     Logout
@@ -313,7 +308,7 @@
             <div class="resource-icon">📝</div>
             <h3>Previous Year Papers</h3>
             <p>Practice with previous year question papers for exam preparation.</p>
-            <a href="#">View Question Papers →</a>
+           <a href="pyqs.html">View Question Papers →</a>
         </div>
 
         <div class="resource-card">
@@ -372,6 +367,27 @@
 
 
 
+<!-- Statistics Section -->
+<section class="statistics-section" id="statistics">
+    <div class="statistics-container">
+
+        <div class="stat-card">
+            <div class="stat-icon">👨‍🎓</div>
+            <h2 id="totalUsers">0</h2>
+            <p>Total Registered Users</p>
+        </div>
+
+        <div class="stat-card">
+            <div class="stat-icon">🔐</div>
+            <h2 id="totalLogins">0</h2>
+            <p>Total Successful Logins</p>
+        </div>
+
+    </div>
+</section>
+
+
+
 <!-- Footer -->
 <footer class="footer">
     <div class="footer-content">
@@ -415,18 +431,16 @@ const logoutNav = document.getElementById("logoutNav");
 const welcomeUser = document.getElementById("welcomeUser");
 const logoutBtn = document.getElementById("logoutBtn");
 
+
 // Check login status
+loginNav.style.display = "none";
+
 onAuthStateChanged(auth, (user) => {
     if (user) {
         loginNav.style.display = "none";
-        userNav.style.display = "list-item";
         logoutNav.style.display = "list-item";
-
-        welcomeUser.textContent =
-            "Welcome, " + (user.displayName || user.email);
     } else {
         loginNav.style.display = "list-item";
-        userNav.style.display = "none";
         logoutNav.style.display = "none";
     }
 });
