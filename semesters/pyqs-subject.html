@@ -31,6 +31,7 @@
     </main>
 
    
+
 <script>
     const params = new URLSearchParams(window.location.search);
 
@@ -43,37 +44,73 @@
     const papersContainer = document.getElementById("papersContainer");
     const backLink = document.getElementById("backLink");
 
-    // Engineering Physics question paper data
+    // Question paper database
     const papers = [
+        // Engineering Physics
         {
+            subject: "Engineering Physics",
             year: "2023-2024",
             semester: "Odd",
             examType: "Regular",
             pdf: "../pdfs/pyqs/engineering-physics/BAS101_Engineering_Physics_2023-24_Odd.pdf"
         },
         {
+            subject: "Engineering Physics",
             year: "2023-2024",
             semester: "Even",
             examType: "Regular",
             pdf: "../pdfs/pyqs/engineering-physics/BAS101_Engineering_Physics_2023-24_Even.pdf"
         },
         {
+            subject: "Engineering Physics",
             year: "2024-2025",
             semester: "Odd",
             examType: "Regular",
             pdf: "../pdfs/pyqs/engineering-physics/BAS101_Engineering_Physics_2024-25_Odd.pdf"
         },
         {
+            subject: "Engineering Physics",
             year: "2024-2025",
             semester: "Even",
             examType: "Regular",
             pdf: "../pdfs/pyqs/engineering-physics/BAS201_Engineering_Physics_2024-25_Even.pdf"
         },
         {
+            subject: "Engineering Physics",
             year: "2025-2026",
             semester: "Odd",
             examType: "Regular",
             pdf: "../pdfs/pyqs/engineering-physics/BAS101_Engineering_Physics_2025-26_Odd.pdf"
+        },
+
+        // Engineering Chemistry
+        {
+            subject: "Engineering Chemistry",
+            year: "2024-2025",
+            semester: "Odd",
+            examType: "Regular",
+            pdf: "../pdfs/pyqs/engineering-chemistry/Engineering_Chemistry_2024-25_Odd_Regular.pdf"
+        },
+        {
+            subject: "Engineering Chemistry",
+            year: "2024-2025",
+            semester: "Even",
+            examType: "Regular",
+            pdf: "../pdfs/pyqs/engineering-chemistry/Engineering_Chemistry_2024-25_Even_Regular.pdf"
+        },
+        {
+            subject: "Engineering Chemistry",
+            year: "2025-2026",
+            semester: "Odd",
+            examType: "Regular",
+            pdf: "../pdfs/pyqs/engineering-chemistry/Engineering_Chemistry_2025-26_Odd_Regular.pdf"
+        },
+        {
+            subject: "Engineering Chemistry",
+            year: "2025-2026",
+            semester: "Even",
+            examType: "Regular",
+            pdf: "../pdfs/pyqs/engineering-chemistry/Engineering_Chemistry_2025-26_Even_Regular.pdf"
         }
     ];
 
@@ -94,10 +131,10 @@
 
         papersContainer.innerHTML = "";
 
-        // Filter papers according to selected academic year
-        const filteredPapers = subject.toLowerCase().includes("engineering physics")
-            ? papers.filter(paper => paper.year === year)
-            : [];
+        const filteredPapers = papers.filter(function(paper) {
+            return paper.subject.toLowerCase() === subject.trim().toLowerCase()
+                && paper.year === year;
+        });
 
         if (filteredPapers.length === 0) {
 
@@ -113,7 +150,7 @@
 
                 card.innerHTML = `
                     <div>
-                        <h3>Engineering Physics - Paper ${index + 1}</h3>
+                        <h3>${paper.subject} - Paper ${index + 1}</h3>
 
                         <p class="subject-code">
                             Academic Year: ${paper.year}
