@@ -1,0 +1,158 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKTU Question Papers</title>
+    <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+    <header>
+        <h1>AKTU QUESTION PAPERS</h1>
+    </header>
+
+    <main class="pyqs-section">
+
+        <div class="pyqs-heading">
+            <h2 id="subjectName">Subject Name</h2>
+            <p id="subjectDetails">Subject Code | Academic Year</p>
+        </div>
+
+        <div id="papersContainer" class="pyqs-container">
+            <!-- Question papers will appear here -->
+        </div>
+
+        <a id="backLink" href="../pyqs-results.html" class="back-link">
+            ← Back to Subjects
+        </a>
+
+    </main>
+
+   
+<script>
+    const params = new URLSearchParams(window.location.search);
+
+    const year = params.get("year");
+    const code = params.get("code");
+    const subject = params.get("subject");
+
+    const subjectName = document.getElementById("subjectName");
+    const subjectDetails = document.getElementById("subjectDetails");
+    const papersContainer = document.getElementById("papersContainer");
+    const backLink = document.getElementById("backLink");
+
+    // Engineering Physics question paper data
+    const papers = [
+        {
+            year: "2023-2024",
+            semester: "Odd",
+            examType: "Regular",
+            pdf: "../pdfs/pyqs/engineering-physics/BAS101_Engineering_Physics_2023-24_Odd.pdf"
+        },
+        {
+            year: "2023-2024",
+            semester: "Even",
+            examType: "Regular",
+            pdf: "../pdfs/pyqs/engineering-physics/BAS101_Engineering_Physics_2023-24_Even.pdf"
+        },
+        {
+            year: "2024-2025",
+            semester: "Odd",
+            examType: "Regular",
+            pdf: "../pdfs/pyqs/engineering-physics/BAS101_Engineering_Physics_2024-25_Odd.pdf"
+        },
+        {
+            year: "2024-2025",
+            semester: "Even",
+            examType: "Regular",
+            pdf: "../pdfs/pyqs/engineering-physics/BAS201_Engineering_Physics_2024-25_Even.pdf"
+        },
+        {
+            year: "2025-2026",
+            semester: "Odd",
+            examType: "Regular",
+            pdf: "../pdfs/pyqs/engineering-physics/BAS101_Engineering_Physics_2025-26_Odd.pdf"
+        }
+    ];
+
+    if (!year || !code || !subject) {
+
+        subjectName.textContent = "Invalid Subject";
+        subjectDetails.textContent = "Please select a subject first.";
+
+    } else {
+
+        subjectName.textContent = subject;
+
+        subjectDetails.textContent =
+            `Subject Code: ${code} | Academic Year: ${year}`;
+
+        backLink.href =
+            `../pyqs-results.html?year=${encodeURIComponent(year)}`;
+
+        papersContainer.innerHTML = "";
+
+        // Filter papers according to selected academic year
+        const filteredPapers = subject.toLowerCase().includes("engineering physics")
+            ? papers.filter(paper => paper.year === year)
+            : [];
+
+        if (filteredPapers.length === 0) {
+
+            papersContainer.innerHTML =
+                "<p>No question papers available for this academic year.</p>";
+
+        } else {
+
+            filteredPapers.forEach(function(paper, index) {
+
+                const card = document.createElement("div");
+                card.className = "pyqs-subject-card";
+
+                card.innerHTML = `
+                    <div>
+                        <h3>Engineering Physics - Paper ${index + 1}</h3>
+
+                        <p class="subject-code">
+                            Academic Year: ${paper.year}
+                        </p>
+
+                        <p class="subject-code">
+                            Semester: ${paper.semester}
+                        </p>
+
+                        <p class="subject-code">
+                            Examination: ${paper.examType}
+                        </p>
+                    </div>
+
+                    <div class="paper-actions">
+
+                        <a href="${paper.pdf}"
+                           class="view-paper-btn"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            View PDF
+                        </a>
+
+                        <a href="${paper.pdf}"
+                           class="download-paper-btn"
+                           download>
+                            Download PDF
+                        </a>
+
+                    </div>
+                `;
+
+                papersContainer.appendChild(card);
+
+            });
+
+        }
+    }
+</script>
+
+</body>
+</html>

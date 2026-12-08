@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKTU - Select Subject</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>AKTU QUESTION PAPERS</h1>
+    </header>
+
+    <main class="pyqs-section">
+
+        <div class="pyqs-heading">
+            <h2>Select Your Subject</h2>
+            <p>Choose a subject to explore its previous year question papers.</p>
+        </div>
+
+        <div class="results-context">
+            <h3 id="selectedYear">Academic Year</h3>
+        </div>
+
+        <div id="subjectsContainer" class="pyqs-container">
+            <!-- Subjects will appear here -->
+        </div>
+
+        <a href="pyqs.html" class="back-link">
+            ← Back to Academic Year Selection
+        </a>
+
+    </main>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const selectedYear = params.get("year");
+
+        const yearHeading = document.getElementById("selectedYear");
+        const subjectsContainer = document.getElementById("subjectsContainer");
+
+        const subjects = [
+            { name: "Engineering Physics", code: "BAS101" },
+            { name: "Engineering Chemistry", code: "BAS102" },
+            { name: "Mathematics-I", code: "BAS103" },
+            { name: "Fundamentals of Electrical Engineering", code: "BEE101" },
+            { name: "Fundamentals of Electronics Engineering", code: "BEC101" },
+            { name: "Programming for Problem Solving", code: "BCS101" },
+            { name: "Environment and Ecology", code: "BAS104" },
+            { name: "Soft Skills", code: "BAS105" }
+        ];
+
+        if (!selectedYear) {
+
+            yearHeading.textContent = "Please select an academic year.";
+
+        } else {
+
+            yearHeading.textContent =
+                "Academic Year " + selectedYear.replace("-", "–");
+
+            subjects.forEach(function(subject) {
+
+                const card = document.createElement("div");
+                card.className = "pyqs-subject-card";
+
+                card.innerHTML = `
+                    <div>
+                        <h3>${subject.name}</h3>
+                        <p class="subject-code">Subject Code: ${subject.code}</p>
+                    </div>
+
+                    <a href="semesters/pyqs-subject.html?year=${encodeURIComponent(selectedYear)}&code=${encodeURIComponent(subject.code)}&subject=${encodeURIComponent(subject.name)}">
+                        View Papers →
+                    </a>
+                `;
+
+                subjectsContainer.appendChild(card);
+
+            });
+
+        }
+    </script>
+
+</body>
+</html>

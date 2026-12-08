@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AKTU Previous Year Question Papers</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header>
+        <h1>AKTU QUESTION PAPERS</h1>
+    </header>
+
+    <main class="pyqs-section">
+
+        <div class="pyqs-heading">
+            <h2>Previous Year Question Papers</h2>
+            <p>Select your academic year to explore question papers.</p>
+        </div>
+
+        <div class="pyqs-container">
+
+            <div class="pyqs-form-group">
+                <label for="academicYear">Select Academic Year</label>
+
+                <select id="academicYear">
+                    <option value="">-- Select Academic Year --</option>
+                    <option value="2025-2026">2025–2026</option>
+                    <option value="2024-2025">2024–2025</option>
+                    <option value="2023-2024">2023–2024</option>
+                    <option value="2022-2023">2022–2023</option>
+                    <option value="2021-2022">2021–2022</option>
+                </select>
+            </div>
+
+            <button type="button" id="showSubjectsBtn">
+                Explore Subjects
+            </button>
+
+        </div>
+
+    </main>
+
+    <script>
+        const academicYear = document.getElementById("academicYear");
+        const showSubjectsBtn = document.getElementById("showSubjectsBtn");
+
+        showSubjectsBtn.addEventListener("click", function () {
+
+            const selectedYear = academicYear.value;
+
+            if (selectedYear === "") {
+                alert("Please select an academic year.");
+                return;
+            }
+
+            window.location.href =
+                `pyqs-results.html?year=${encodeURIComponent(selectedYear)}`;
+
+        });
+    </script>
+
+</body>
+</html>
