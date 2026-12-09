@@ -1401,36 +1401,164 @@ body:has(.pyqs-section) header {
     }
 }
 
-/* PYQs Paper Cards */
+
+/* ===== PYQs Paper Cards - Professional Theme ===== */
 
 .paper-actions {
     display: flex;
-    gap: 10px;
+    gap: 12px;
     flex-wrap: wrap;
+    margin-top: 15px;
 }
 
 .view-paper-btn,
 .download-paper-btn {
     flex: 1;
-    padding: 11px 14px;
-    border: none;
-    border-radius: 6px;
-    background: #102744;
-    color: white;
+    min-width: 120px;
+    padding: 12px 16px;
+    border: 1px solid transparent;
+    border-radius: 8px;
+    color: #ffffff;
     text-align: center;
     text-decoration: none;
     font-size: 14px;
+    font-weight: 600;
     cursor: pointer;
+    transition: all 0.3s ease;
 }
 
-.view-paper-btn:disabled {
-    background: #999;
-    cursor: not-allowed;
+/* View Paper - Black / Navy */
+.view-paper-btn {
+    background: #071426;
+    border-color: #173b68;
 }
 
+.view-paper-btn:hover {
+    background: #12345a;
+    border-color: #d4af37;
+    transform: translateY(-2px);
+}
+
+/* Download PDF - Green */
+.download-paper-btn {
+    background: #198754;
+    border-color: #198754;
+}
+
+.download-paper-btn:hover {
+    background: #146c43;
+    border-color: #146c43;
+    transform: translateY(-2px);
+}
+
+/* Disabled Buttons */
+.view-paper-btn:disabled,
+.download-paper-btn:disabled,
 .download-paper-btn[aria-disabled="true"] {
-    background: #999;
-    pointer-events: none;
+    background: #888888;
+    border-color: #888888;
+    color: #ffffff;
     cursor: not-allowed;
+    pointer-events: none;
+    transform: none;
+}
+/* ===== Premium PYQs Card Design ===== */
+
+.pyqs-subject-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #173b68;
+    border-left: 4px solid #173b68;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 18px rgba(7, 20, 38, 0.08);
+    transition: all 0.3s ease;
 }
 
+.pyqs-subject-card:hover {
+    border-color: #c49a28;
+    border-left-color: #c49a28;
+    box-shadow: 0 9px 25px rgba(7, 20, 38, 0.15);
+    transform: translateY(-4px);
+}
+
+.pyqs-subject-card h3 {
+    color: #071426;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.pyqs-subject-card .subject-code {
+    color: #455468;
+    font-size: 14px;
+    margin: 9px 0;
+}
+
+/* Golden Academic Year Badge */
+
+.pyqs-subject-card .year-badge {
+    display: inline-block;
+    background: #f5e6b3;
+    color: #604700;
+    border: 1px solid #c49a28;
+    border-radius: 20px;
+    padding: 6px 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+/* ===== Premium PYQs Card Design ===== */
+
+.pyqs-subject-card {
+    position: relative;
+    background: #ffffff;
+    border: 1px solid #173b68;
+    border-left: 4px solid #173b68;
+    border-radius: 12px;
+    padding: 22px;
+    margin-bottom: 22px;
+    box-shadow: 0 5px 18px rgba(7, 20, 38, 0.08);
+    transition: all 0.3s ease;
+}
+
+.pyqs-subject-card:hover {
+    border-color: #c49a28;
+    border-left-color: #c49a28;
+    box-shadow: 0 9px 25px rgba(7, 20, 38, 0.15);
+    transform: translateY(-4px);
+}
+
+.pyqs-subject-card h3 {
+    color: #071426;
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 16px;
+}
+
+.pyqs-subject-card .subject-code {
+    color: #455468;
+    font-size: 14px;
+    margin: 9px 0;
+}
+
+/* Golden Academic Year Badge */
+
+.pyqs-subject-card .year-badge {
+    display: inline-block;
+    background: #f5e6b3;
+    color: #604700;
+    border: 1px solid #c49a28;
+    border-radius: 20px;
+    padding: 6px 13px;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+@media (max-width: 600px) {
+    .back-link {
+        padding: 10px 15px;
+        font-size: 13px;
+        width: fit-content;
+        max-width: 100%;
+    }
+}
