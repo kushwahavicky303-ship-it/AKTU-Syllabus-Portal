@@ -4,142 +4,203 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Engineering Physics | AKTU Syllabus</title>
+
+    <title>Engineering Physics | AKTU Portal</title>
 
     <link rel="stylesheet" href="../style.css">
 </head>
-<body>
+
+<body class="subject-syllabus-page subject-page">
 
     <!-- Navbar -->
-    <nav class="navbar">
-        <h2>AKTU Syllabus Portal</h2>
+    <header class="main-header">
+        <nav class="navbar">
 
-        <ul>
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../index.html#about">About</a></li>
-            <li><a href="../login.html">Login</a></li>
-            <li><a href="../contact.html">Contact</a></li>
-        </ul>
-    </nav>
+            <a href="../index.html" class="logo">
+                AKTU <span>Portal</span>
+            </a>
 
-    <!-- Subject Header -->
-    <section class="semester-header">
-        <h1>Engineering Physics</h1>
-        <p>First Year | First Semester</p>
-        <p>Subject Code: BAS101 (Provisional)</p>
+            <ul class="nav-links">
+                <li><a href="../index.html">Home</a></li>
+                <li><a href="../index.html#years">Syllabus</a></li>
+                <li><a href="../index.html#resources">Resources</a></li>
+                <li><a href="../index.html#about">About</a></li>
+                <li><a href="../contact/contact.html">Contact</a></li>
 
-        <a href="physics-chemistry.html">Back to Subjects</a>
+                <li id="loginNav">
+                    <a href="../login.html" class="login-btn">Login</a>
+                </li>
+
+                <li id="logoutNav" style="display: none;">
+                    <button id="logoutBtn" class="login-btn" type="button">
+                        Logout
+                    </button>
+                </li>
+            </ul>
+
+        </nav>
+    </header>
+
+
+    <!-- Subject Hero -->
+    <section class="syllabus-hero">
+
+        <div class="syllabus-hero-content">
+            <span class="syllabus-label">FIRST YEAR • FIRST SEMESTER</span>
+
+            <h1>Engineering Physics</h1>
+
+            <p>
+                Explore the complete AKTU Engineering Physics syllabus,
+                unit-wise topics and study resources.
+            </p>
+
+            <div class="syllabus-meta">
+                <span>Subject Code: BAS101</span>
+                <span>5 Units</span>
+            </div>
+
+            <a href="physics-chemistry.html" class="back-subject-btn">
+                ← Back to Subjects
+            </a>
+        </div>
+
     </section>
 
+
     <!-- Syllabus Units -->
-   <section class="subjects-section">
-    <h2>Engineering Physics Syllabus</h2>
+    <section class="syllabus-content">
 
-    <div class="units-container">
+        <div class="syllabus-heading">
+            <span>COURSE CONTENT</span>
+            <h2>Engineering Physics Syllabus</h2>
+            <p>Explore all five units and their study materials.</p>
+        </div>
 
-        <!-- UNIT 1 -->
-        <details class="unit-card">
-            <summary>Unit 1 - Unit Title</summary>
-            <ul>
-                <li>Topic 1</li>
-                <li>Topic 2</li>
-                <li>Topic 3</li>
-            </ul>
+        <div class="units-container">
 
-            <div class="pdf-links">
-                <a href="../pdfs/engineering-physics/unit-1.pdf" target="_blank">View PDF</a>
-                <a href="../pdfs/engineering-physics/unit-1.pdf" download>Download PDF</a>
-            </div>
-        </details>
-
-        <!-- UNIT 2 -->
-        <details class="unit-card">
-            <summary>Unit 2 - Unit Title</summary>
-            <ul>
-                <li>Topic 1</li>
-                <li>Topic 2</li>
-                <li>Topic 3</li>
-            </ul>
-
-            <div class="pdf-links">
-                <a href="../pdfs/engineering-physics/unit-2.pdf" target="_blank">View PDF</a>
-                <a href="../pdfs/engineering-physics/unit-2.pdf" download>Download PDF</a>
-            </div>
-        </details>
-
-        <!-- UNIT 3 -->
-        <details class="unit-card">
-            <summary>Unit 3 - Unit Title</summary>
-            <ul>
-                <li>Topic 1</li>
-                <li>Topic 2</li>
-                <li>Topic 3</li>
-            </ul>
-
-            <div class="pdf-links">
-                <a href="../pdfs/engineering-physics/unit-3.pdf" target="_blank">View PDF</a>
-                <a href="../pdfs/engineering-physics/unit-3.pdf" download>Download PDF</a>
-            </div>
-        </details>
-
-        <!-- UNIT 4 -->
-        <details class="unit-card">
-            <summary>Unit 4 - Unit Title</summary>
-            <ul>
-                <li>Topic 1</li>
-                <li>Topic 2</li>
-                <li>Topic 3</li>
-            </ul>
-
-            <div class="pdf-links">
-                <a href="../pdfs/engineering-physics/unit-4.pdf" target="_blank">View PDF</a>
-                <a href="../pdfs/engineering-physics/unit-4.pdf" download>Download PDF</a>
-            </div>
-        </details>
-
-        <!-- UNIT 5 -->
-        <details class="unit-card">
-            <summary>Unit 5 - Unit Title</summary>
-            <ul>
-                <li>Topic 1</li>
-                <li>Topic 2</li>
-                <li>Topic 3</li>
-            </ul>
-
-            <div class="pdf-links">
-                <a href="../pdfs/engineering-physics/unit-5.pdf" target="_blank">View PDF</a>
-                <a href="../pdfs/engineering-physics/unit-5.pdf" download>Download PDF</a>
-            </div>
-        </details>
-
-    </div>
-</section>
-
+            <!-- UNIT 1 -->
             <details class="unit-card">
-                <summary>Unit 3 - Unit Title</summary>
-                <ul>
-                    <li>Topic 1</li>
-                    <li>Topic 2</li>
-                    <li>Topic 3</li>
-                </ul>
+                <summary>
+                    <span>01</span>
+                    <strong>Unit 1 - Unit Title</strong>
+                </summary>
+
+                <div class="unit-content">
+                    <ul>
+                        <li>Topic 1</li>
+                        <li>Topic 2</li>
+                        <li>Topic 3</li>
+                    </ul>
+
+                    <div class="pdf-links">
+                        <a href="../pdfs/engineering-physics/unit-1.pdf"
+                           target="_blank">View PDF</a>
+
+                        <a href="../pdfs/engineering-physics/unit-1.pdf"
+                           download>Download PDF</a>
+                    </div>
+                </div>
             </details>
 
+
+            <!-- UNIT 2 -->
             <details class="unit-card">
-                <summary>Unit 4 - Unit Title</summary>
-                <ul>
-                    <li>Topic 1</li>
-                    <li>Topic 2</li>
-                    <li>Topic 3</li>
-                </ul>
+                <summary>
+                    <span>02</span>
+                    <strong>Unit 2 - Unit Title</strong>
+                </summary>
+
+                <div class="unit-content">
+                    <ul>
+                        <li>Topic 1</li>
+                        <li>Topic 2</li>
+                        <li>Topic 3</li>
+                    </ul>
+
+                    <div class="pdf-links">
+                        <a href="../pdfs/engineering-physics/unit-2.pdf"
+                           target="_blank">View PDF</a>
+
+                        <a href="../pdfs/engineering-physics/unit-2.pdf"
+                           download>Download PDF</a>
+                    </div>
+                </div>
             </details>
 
+
+            <!-- UNIT 3 -->
             <details class="unit-card">
-                <summary>Unit 5 - Unit Title</summary>
-                <ul>
-                    <li>Topic 1</li>
-                    <li>Topic 2</li>
-                    <li>Topic 3</li>
-                </ul>
+                <summary>
+                    <span>03</span>
+                    <strong>Unit 3 - Unit Title</strong>
+                </summary>
+
+                <div class="unit-content">
+                    <ul>
+                        <li>Topic 1</li>
+                        <li>Topic 2</li>
+                        <li>Topic 3</li>
+                    </ul>
+
+                    <div class="pdf-links">
+                        <a href="../pdfs/engineering-physics/unit-3.pdf"
+                           target="_blank">View PDF</a>
+
+                        <a href="../pdfs/engineering-physics/unit-3.pdf"
+                           download>Download PDF</a>
+                    </div>
+                </div>
+            </details>
+
+
+            <!-- UNIT 4 -->
+            <details class="unit-card">
+                <summary>
+                    <span>04</span>
+                    <strong>Unit 4 - Unit Title</strong>
+                </summary>
+
+                <div class="unit-content">
+                    <ul>
+                        <li>Topic 1</li>
+                        <li>Topic 2</li>
+                        <li>Topic 3</li>
+                    </ul>
+
+                    <div class="pdf-links">
+                        <a href="../pdfs/engineering-physics/unit-4.pdf"
+                           target="_blank">View PDF</a>
+
+                        <a href="../pdfs/engineering-physics/unit-4.pdf"
+                           download>Download PDF</a>
+                    </div>
+                </div>
+            </details>
+
+
+            <!-- UNIT 5 -->
+            <details class="unit-card">
+                <summary>
+                    <span>05</span>
+                    <strong>Unit 5 - Unit Title</strong>
+                </summary>
+
+                <div class="unit-content">
+                    <ul>
+                        <li>Topic 1</li>
+                        <li>Topic 2</li>
+                        <li>Topic 3</li>
+                    </ul>
+
+                    <div class="pdf-links">
+                        <a href="../pdfs/engineering-physics/unit-5.pdf"
+                           target="_blank">View PDF</a>
+
+                        <a href="../pdfs/engineering-physics/unit-5.pdf"
+                           download>Download PDF</a>
+                    </div>
+                </div>
             </details>
 
         </div>
