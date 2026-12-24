@@ -2451,3 +2451,50 @@ body.subject-page {
         padding-left: 37px;
     }
 }
+
+/* CLEAN HOMEPAGE HERO - NO IMAGE */
+
+.hero {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    background: linear-gradient(
+        135deg,
+        #071a35 0%,
+        #102d55 55%,
+        #163b68 100%
+    );
+}
+
+.hero::before {
+    content: none !important;
+    background-image: none !important;
+    display: none !important;
+}
+
+.hero::after {
+    display: none !important;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 1;
+}
+
+.university-full-name {
+    display: block;
+    max-width: 760px;
+    margin: 0 0 16px;
+    color: #f5c75e;
+    font-size: clamp(0.92rem, 1.45vw, 1.18rem);
+    font-weight: 700;
+    line-height: 1.5;
+    letter-spacing: 0.025em;
+}
+
+@media (max-width: 768px) {
+    .university-full-name {
+        max-width: 100%;
+        margin-bottom: 12px;
+    }
+}

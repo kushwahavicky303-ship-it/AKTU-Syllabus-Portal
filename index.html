@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>AKTU Syllabus Portal</title>
+    <title>AKTU Academic Hub</title>
 
     <meta name="description"
         content="Explore AKTU B.Tech syllabus, semester-wise subjects, study materials and previous year question papers.">
@@ -13,55 +13,27 @@
     <link rel="stylesheet" href="style.css">
 
     <script src="js/home-animations.js" defer></script>
+<link rel="stylesheet" href="css/hub.css">
 </head>
 
 <body>
 
     <!-- ================= NAVBAR ================= -->
 
-    <header class="main-header">
-        <nav class="navbar">
-
-            <a href="index.html" class="logo">
-                AKTU <span>Portal</span>
-            </a>
-
-            <ul class="nav-links">
-
-                <li>
-                    <a href="index.html" class="active">Home</a>
-                </li>
-
-                <li>
-                    <a href="#years">Syllabus</a>
-                </li>
-
-                <li>
-                    <a href="#resources">Resources</a>
-                </li>
-
-                <li>
-                    <a href="#about">About</a>
-                </li>
-
-                <li>
-                    <a href="contact/contact.html">Contact</a>
-                </li>
-
-                <li id="loginNav">
-                    <a href="login.html" class="login-btn">Login</a>
-                </li>
-
-                <li id="logoutNav" style="display: none;">
-                    <button id="logoutBtn" class="login-btn" type="button">
-                        Logout
-                    </button>
-                </li>
-
-            </ul>
-
-        </nav>
-    </header>
+    <header id="hub-header">
+<a class="hub-logo" href="index.html">AKTU <span>Academic Hub</span></a>
+<button id="hubMenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="hubNav"><i></i><i></i><i></i></button>
+<nav id="hubNav"><ul>
+<li><a href="index.html" class=active aria-current=page>Home</a></li>
+<li><a href="index.html#years">Syllabus</a></li>
+<li><a href="index.html#resources">Resources</a></li>
+<li><a href="pyqs.html">PYQs</a></li>
+<li><a href="index.html#about">About</a></li>
+<li><a href="contact/contact.html">Contact</a></li>
+<li id="loginNav"><a class="hub-btn" href="login.html">Login</a></li>
+<li id="logoutNav" hidden><button class="hub-btn" id="logoutBtn" type="button">Logout</button></li>
+</ul></nav>
+</header>
 
 
     <!-- ================= HERO SECTION ================= -->
@@ -73,6 +45,8 @@
             <!-- Hero Text -->
 
             <div class="hero-text">
+            <p class="university-full-name">Dr. A.P.J. Abdul Kalam Technical University, Uttar Pradesh, Lucknow</p>
+
 
                 <p class="welcome-tagline">
                     Your Academic Journey Starts Here.
@@ -82,11 +56,7 @@
                     AKTU B.Tech • Student Resources
                 </span>
 
-                <h1 class="hero-main-title">
-                    Your Complete
-                    <span class="hero-gradient">AKTU Syllabus</span>
-                    Portal
-                </h1>
+                <h1 class="hero-main-title">AKTU Academic Hub</h1>
 
                 <p>
                     Explore your B.Tech syllabus year-wise,
@@ -103,7 +73,7 @@
             </div>
 
 
-            <!-- Hero Overview Card -->
+            <!-- Hero Overview Card ---->
 
             <div class="hero-overview">
 
@@ -448,7 +418,7 @@
                     Find organized study materials for your semester subjects.
                 </p>
 
-                <a href="#">
+                <a href="#years">
                     Explore Materials →
                 </a>
 
@@ -483,7 +453,7 @@
                     Access subject-wise notes and PDF study resources.
                 </p>
 
-                <a href="#">
+                <a href="#years">
                     Explore Notes →
                 </a>
 
@@ -512,7 +482,7 @@
                 </h2>
 
                 <p>
-                    AKTU B.Tech Syllabus Portal is a student-focused
+                    AKTU Academic Hub is a student-focused
                     platform designed to make academic resources
                     easily accessible.
                 </p>
@@ -596,55 +566,7 @@
 
     <!-- ================= FOOTER ================= -->
 
-    <footer class="footer">
-
-        <div class="footer-content">
-
-
-            <div class="footer-brand">
-
-                <h2>
-                    AKTU <span>Portal</span>
-                </h2>
-
-                <p>
-                    Your one-stop platform for AKTU B.Tech
-                    syllabus and academic resources.
-                </p>
-
-            </div>
-
-
-            <div class="footer-links">
-
-                <h3>Quick Links</h3>
-
-                <a href="#years">
-                    Explore Syllabus
-                </a>
-
-                <a href="#resources">
-                    Student Resources
-                </a>
-
-                <a href="#about">
-                    About Us
-                </a>
-
-            </div>
-
-        </div>
-
-
-        <div class="footer-bottom">
-
-            <p>
-                © 2026 AKTU B.Tech Syllabus Portal. All Rights Reserved.
-            </p>
-
-        </div>
-
-    </footer>
+    
 
 
     <!-- Existing Website JavaScript -->
@@ -654,61 +576,12 @@
 
     <!-- Firebase Authentication -->
 
-    <script type="module">
+    <script type="module" src="js/counter-view.js"></script>
 
-        import { auth } from "./js/firebase.js";
-
-        import {
-            onAuthStateChanged,
-            signOut
-        } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
-
-
-        const loginNav = document.getElementById("loginNav");
-        const logoutNav = document.getElementById("logoutNav");
-        const logoutBtn = document.getElementById("logoutBtn");
-
-
-        // Check login status
-
-        onAuthStateChanged(auth, (user) => {
-
-            if (user) {
-
-                loginNav.style.display = "none";
-                logoutNav.style.display = "list-item";
-
-            } else {
-
-                loginNav.style.display = "list-item";
-                logoutNav.style.display = "none";
-
-            }
-
-        });
-
-
-        // Logout
-
-        logoutBtn.addEventListener("click", async () => {
-
-            try {
-
-                await signOut(auth);
-
-                alert("You have been logged out successfully!");
-
-                window.location.href = "index.html";
-
-            } catch (error) {
-
-                alert("Logout failed: " + error.message);
-
-            }
-
-        });
-
-    </script>
-
+<footer id="hub-footer"><strong>AKTU Academic Hub</strong>
+<nav><a href="index.html#years">Syllabus</a><a href="pyqs.html">Question papers</a><a href="contact/contact.html">Contact</a></nav>
+<p>Designed &amp; Developed by Aditya Kumar</p></footer>
+<script type="module" src="js/site-auth.js"></script>
+<script src="js/nav.js"></script>
 </body>
 </html>

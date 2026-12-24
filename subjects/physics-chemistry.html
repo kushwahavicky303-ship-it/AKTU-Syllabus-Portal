@@ -5,27 +5,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Select Subject | AKTU CSE Portal</title>
+    <title>Select Subject | AKTU Academic Hub</title>
 
     <link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../css/hub.css">
 </head>
 
 <body class="subject-page">
 
     <!-- Navbar -->
-    <!-- Shared AKTU Portal Navbar -->
-<header class="main-header">
-    <nav class="navbar">
-        <a href="../index.html" class="logo">AKTU <span>Portal</span></a>
-        <ul class="nav-links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../index.html#years">Syllabus</a></li>
-            <li><a href="../index.html#resources">Resources</a></li>
-            <li><a href="../index.html#about">About</a></li>
-            <li><a href="../contact/contact.html">Contact</a></li>
-            <li><a href="../login.html" class="login-btn">Login</a></li>
-        </ul>
-    </nav>
+    <!-- Shared AKTU Academic Hub Navbar -->
+<header id="hub-header">
+<a class="hub-logo" href="../index.html">AKTU <span>Academic Hub</span></a>
+<button id="hubMenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="hubNav"><i></i><i></i><i></i></button>
+<nav id="hubNav"><ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../index.html#years" class=active aria-current=page>Syllabus</a></li>
+<li><a href="../index.html#resources">Resources</a></li>
+<li><a href="../pyqs.html">PYQs</a></li>
+<li><a href="../index.html#about">About</a></li>
+<li><a href="../contact/contact.html">Contact</a></li>
+<li id="loginNav"><a class="hub-btn" href="../login.html">Login</a></li>
+<li id="logoutNav" hidden><button class="hub-btn" id="logoutBtn" type="button">Logout</button></li>
+</ul></nav>
 </header>
 
     <!-- Page Header -->
@@ -67,9 +69,12 @@
     </section>
 
     <!-- Footer -->
-    <footer>
-        <p>© 2026 AKTU CSE Syllabus Portal. All Rights Reserved.</p>
-    </footer>
+    
 
+<footer id="hub-footer"><strong>AKTU Academic Hub</strong>
+<nav><a href="../index.html#years">Syllabus</a><a href="../pyqs.html">Question papers</a><a href="../contact/contact.html">Contact</a></nav>
+<p>Designed &amp; Developed by Aditya Kumar</p></footer>
+<script type="module" src="../js/site-auth.js"></script>
+<script src="../js/nav.js"></script>
 </body>
 </html>

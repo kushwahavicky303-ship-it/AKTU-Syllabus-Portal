@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login | AKTU Syllabus Portal</title>
+    <title>Login | AKTU Academic Hub</title>
     <link rel="stylesheet" href="style.css">
 
     <style>
@@ -96,9 +96,24 @@
             display: none;
         }
     </style>
+<link rel="stylesheet" href="css/hub.css">
 </head>
 
 <body>
+<header id="hub-header">
+<a class="hub-logo" href="index.html">AKTU <span>Academic Hub</span></a>
+<button id="hubMenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="hubNav"><i></i><i></i><i></i></button>
+<nav id="hubNav"><ul>
+<li><a href="index.html">Home</a></li>
+<li><a href="index.html#years" class=active aria-current=page>Syllabus</a></li>
+<li><a href="index.html#resources">Resources</a></li>
+<li><a href="pyqs.html">PYQs</a></li>
+<li><a href="index.html#about">About</a></li>
+<li><a href="contact/contact.html">Contact</a></li>
+<li id="loginNav"><a class="hub-btn" href="login.html">Login</a></li>
+<li id="logoutNav" hidden><button class="hub-btn" id="logoutBtn" type="button">Logout</button></li>
+</ul></nav>
+</header>
 
 <section class="auth-section">
 
@@ -177,6 +192,7 @@
 <script type="module">
 
 import { auth, db } from "./js/firebase.js";
+import { countSafely } from "./js/counter.js";
 
 import {
     createUserWithEmailAndPassword,
@@ -208,7 +224,7 @@ document.getElementById("showSignup").onclick = function () {
     document.getElementById("signupSwitch").classList.remove("hidden");
 
     formTitle.textContent = "Create Account";
-    formSubtitle.textContent = "Join AKTU Syllabus Portal";
+    formSubtitle.textContent = "Join AKTU Academic Hub";
     authMessage.textContent = "";
 };
 
@@ -268,10 +284,10 @@ signupForm.addEventListener("submit", async function (e) {
             email: email,
             createdAt: serverTimestamp()
         });
+        await countSafely("users", user);
 
-        alert("Welcome! Your account has been created successfully.");
 
-        window.location.href = "index.html?welcome=1";
+        window.location.href = "index.html";
 
     } catch (error) {
         console.error("Signup Error:", error);
@@ -290,11 +306,11 @@ loginForm.addEventListener("submit", async function (e) {
     try {
         authMessage.textContent = "Logging in...";
 
-        await signInWithEmailAndPassword(auth, email, password);
+        const cred = await signInWithEmailAndPassword(auth, email, password);
+        await countSafely("logins", cred.user);
 
-        alert("Welcome! You are successfully logged in.");
 
-        window.location.href = "index.html?welcome=1";
+        window.location.href = "index.html";
 
     } catch (error) {
         if (error.code === "auth/invalid-credential") {
@@ -310,5 +326,10 @@ loginForm.addEventListener("submit", async function (e) {
 </script>
 
 
+<footer id="hub-footer"><strong>AKTU Academic Hub</strong>
+<nav><a href="index.html#years">Syllabus</a><a href="pyqs.html">Question papers</a><a href="contact/contact.html">Contact</a></nav>
+<p>Designed &amp; Developed by Aditya Kumar</p></footer>
+<script type="module" src="js/site-auth.js"></script>
+<script src="js/nav.js"></script>
 </body>
 </html>

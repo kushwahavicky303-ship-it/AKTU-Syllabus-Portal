@@ -6,8 +6,23 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Fourth Year - 7th Semester</title>
     <link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../css/hub.css">
 </head>
 <body>
+<header id="hub-header">
+<a class="hub-logo" href="../index.html">AKTU <span>Academic Hub</span></a>
+<button id="hubMenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="hubNav"><i></i><i></i><i></i></button>
+<nav id="hubNav"><ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../index.html#years" class=active aria-current=page>Syllabus</a></li>
+<li><a href="../index.html#resources">Resources</a></li>
+<li><a href="../pyqs.html">PYQs</a></li>
+<li><a href="../index.html#about">About</a></li>
+<li><a href="../contact/contact.html">Contact</a></li>
+<li id="loginNav"><a class="hub-btn" href="../login.html">Login</a></li>
+<li id="logoutNav" hidden><button class="hub-btn" id="logoutBtn" type="button">Logout</button></li>
+</ul></nav>
+</header>
 
     <section class="semester-header">
         <h1>7th Semester</h1>
@@ -19,6 +34,7 @@
         <h2>7th Semester Subjects</h2>
 
        
+<div class="subject-search"><label for="subjectSearch">Search subjects</label><input id="subjectSearch" type="search" placeholder="Subject name or code, e.g. BCS301" autocomplete="off"><p id="searchStatus" aria-live="polite"></p></div>
 <div class="subjects-grid">
 
     <div class="subject-card">
@@ -54,5 +70,11 @@
 
     </section>
 
+<script src="../js/search.js"></script>
+<footer id="hub-footer"><strong>AKTU Academic Hub</strong>
+<nav><a href="../index.html#years">Syllabus</a><a href="../pyqs.html">Question papers</a><a href="../contact/contact.html">Contact</a></nav>
+<p>Designed &amp; Developed by Aditya Kumar</p></footer>
+<script type="module" src="../js/site-auth.js"></script>
+<script src="../js/nav.js"></script>
 </body>
 </html>

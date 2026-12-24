@@ -1,0 +1,29 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /users/{uid} {
+      allow read, create, update: if request.auth != null && request.auth.uid == uid;
+    }
+    match /stats/site {
+      allow read: if true;
+      allow create, update: if request.auth != null
+        && request.resource.data.keys().hasOnly(['logins', 'users'])
+        && (addsOne('logins', 'users') && newLogin() || addsOne('users', 'logins') && newUser());
+    }
+    function old(f) { return resource == null ? 0 : resource.data.get(f, 0); }
+    function addsOne(f, other) {
+      return request.resource.data.get(f, 0) == old(f) + 1
+        && request.resource.data.get(other, 0) == old(other);
+    }
+    function userPath() { return /databases/$(database)/documents/users/$(request.auth.uid); }
+    // One count per real sign-in: the same write must record this sign-in's time.
+    function newLogin() {
+      return getAfter(userPath()).data.get('countedAuthTime', 0) == request.auth.token.auth_time
+        && (!exists(userPath()) || get(userPath()).data.get('countedAuthTime', 0) != request.auth.token.auth_time);
+    }
+    function newUser() {
+      return getAfter(userPath()).data.get('counted', false) == true
+        && (!exists(userPath()) || get(userPath()).data.get('counted', false) != true);
+    }
+  }
+}

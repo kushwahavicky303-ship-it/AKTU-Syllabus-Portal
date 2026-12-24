@@ -7,23 +7,25 @@
     <title>Engineering Chemistry | AKTU Syllabus</title>
 
     <link rel="stylesheet" href="../style.css">
+<link rel="stylesheet" href="../css/hub.css">
 </head>
 <body class="subject-page">
 
     <!-- Navbar -->
-    <!-- Shared AKTU Portal Navbar -->
-<header class="main-header">
-    <nav class="navbar">
-        <a href="../index.html" class="logo">AKTU <span>Portal</span></a>
-        <ul class="nav-links">
-            <li><a href="../index.html">Home</a></li>
-            <li><a href="../index.html#years">Syllabus</a></li>
-            <li><a href="../index.html#resources">Resources</a></li>
-            <li><a href="../index.html#about">About</a></li>
-            <li><a href="../contact/contact.html">Contact</a></li>
-            <li><a href="../login.html" class="login-btn">Login</a></li>
-        </ul>
-    </nav>
+    <!-- Shared AKTU Academic Hub Navbar -->
+<header id="hub-header">
+<a class="hub-logo" href="../index.html">AKTU <span>Academic Hub</span></a>
+<button id="hubMenu" type="button" aria-label="Menu" aria-expanded="false" aria-controls="hubNav"><i></i><i></i><i></i></button>
+<nav id="hubNav"><ul>
+<li><a href="../index.html">Home</a></li>
+<li><a href="../index.html#years" class=active aria-current=page>Syllabus</a></li>
+<li><a href="../index.html#resources">Resources</a></li>
+<li><a href="../pyqs.html">PYQs</a></li>
+<li><a href="../index.html#about">About</a></li>
+<li><a href="../contact/contact.html">Contact</a></li>
+<li id="loginNav"><a class="hub-btn" href="../login.html">Login</a></li>
+<li id="logoutNav" hidden><button class="hub-btn" id="logoutBtn" type="button">Logout</button></li>
+</ul></nav>
 </header>
 
     <!-- Subject Header -->
@@ -49,10 +51,7 @@
                 <li>Topic 3</li>
             </ul>
 
-            <div class="pdf-links">
-                <a href="../pdfs/engineering-chemistry/unit-1.pdf" target="_blank">View PDF</a>
-                <a href="../pdfs/engineering-chemistry/unit-1.pdf" download>Download PDF</a>
-            </div>
+            <div class="pdf-links"><span class="coming-soon">PDF Coming Soon</span></div>
         </details>
 
         <!-- UNIT 2 -->
@@ -64,10 +63,7 @@
                 <li>Topic 3</li>
             </ul>
 
-            <div class="pdf-links">
-                <a href="../pdfs/engineering-chemistry/unit-2.pdf" target="_blank">View PDF</a>
-                <a href="../pdfs/engineering-chemistry/unit-2.pdf" download>Download PDF</a>
-            </div>
+            <div class="pdf-links"><span class="coming-soon">PDF Coming Soon</span></div>
         </details>
 
         <!-- UNIT 3 -->
@@ -79,10 +75,7 @@
                 <li>Topic 3</li>
             </ul>
 
-            <div class="pdf-links">
-                <a href="../pdfs/engineering-chemistry/unit-3.pdf" target="_blank">View PDF</a>
-                <a href="../pdfs/engineering-chemistry/unit-3.pdf" download>Download PDF</a>
-            </div>
+            <div class="pdf-links"><span class="coming-soon">PDF Coming Soon</span></div>
         </details>
 
         <!-- UNIT 4 -->
@@ -94,10 +87,7 @@
                 <li>Topic 3</li>
             </ul>
 
-            <div class="pdf-links">
-                <a href="../pdfs/engineering-chemistry/unit-4.pdf" target="_blank">View PDF</a>
-                <a href="../pdfs/engineering-chemistry/unit-4.pdf" download>Download PDF</a>
-            </div>
+            <div class="pdf-links"><span class="coming-soon">PDF Coming Soon</span></div>
         </details>
 
         <!-- UNIT 5 -->
@@ -109,13 +99,15 @@
                 <li>Topic 3</li>
             </ul>
 
-            <div class="pdf-links">
-                <a href="../pdfs/engineering-chemistry/unit-5.pdf" target="_blank">View PDF</a>
-                <a href="../pdfs/engineering-chemistry/unit-5.pdf" download>Download PDF</a>
-            </div>
+            <div class="pdf-links"><span class="coming-soon">PDF Coming Soon</span></div>
         </details>
 
     </div>
 </section>
+<footer id="hub-footer"><strong>AKTU Academic Hub</strong>
+<nav><a href="../index.html#years">Syllabus</a><a href="../pyqs.html">Question papers</a><a href="../contact/contact.html">Contact</a></nav>
+<p>Designed &amp; Developed by Aditya Kumar</p></footer>
+<script type="module" src="../js/site-auth.js"></script>
+<script src="../js/nav.js"></script>
 </body>
 </html>
