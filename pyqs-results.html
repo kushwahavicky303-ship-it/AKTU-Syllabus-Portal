@@ -47,58 +47,7 @@
 
     </main>
 
-    <script>
-        const params = new URLSearchParams(window.location.search);
-        const selectedYear = params.get("year");
-
-        const yearHeading = document.getElementById("selectedYear");
-        const subjectsContainer = document.getElementById("subjectsContainer");
-
-        const subjects = [
-            { name: "Engineering Physics", code: "BAS101" },
-            { name: "Engineering Chemistry", code: "BAS102" },
-            { name: "Mathematics-I", code: "BAS103" },
-            { name: "Fundamentals of Electrical Engineering", code: "BEE101" },
-            { name: "Fundamentals of Electronics Engineering", code: "BEC101" },
-            { name: "Programming for Problem Solving", code: "BCS101" },
-            { name: "Environment and Ecology", code: "BAS104" },
-            { name: "Soft Skills", code: "BAS105" },
-            { name: "Mathematics-2", code: "BAS203" },
-            { name: "Fundamentals of Mechanical Engineering", code: "BME101" }
-
-        ];
-
-        if (!selectedYear) {
-
-            yearHeading.textContent = "Please select an academic year.";
-
-        } else {
-
-            yearHeading.textContent =
-                "Academic Year " + selectedYear.replace("-", "–");
-
-            subjects.forEach(function(subject) {
-
-                const card = document.createElement("div");
-                card.className = "pyqs-subject-card";
-
-                card.innerHTML = `
-                    <div>
-                        <h3>${subject.name}</h3>
-                        <p class="subject-code">Subject Code: ${subject.code}</p>
-                    </div>
-
-                    <a href="semesters/pyqs-subject.html?year=${encodeURIComponent(selectedYear)}&code=${encodeURIComponent(subject.code)}&subject=${encodeURIComponent(subject.name)}">
-                        View Papers →
-                    </a>
-                `;
-
-                subjectsContainer.appendChild(card);
-
-            });
-
-        }
-    </script>
+    <script type="module" src="js/pyqs-results.js"></script>
 
 <footer id="hub-footer"><strong>AKTU Academic Hub</strong>
 <nav><a href="index.html#years">Syllabus</a><a href="pyqs.html">Question papers</a><a href="contact/contact.html">Contact</a></nav>
