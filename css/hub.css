@@ -461,3 +461,51 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
   .pdf-link,.view-paper-btn,.download-paper-btn{flex:1 1 auto}
   #hub-footer{margin-top:24px;padding:23px 14px 25px}
 }
+
+
+/* PYQ cards: clear paper availability and visible PDF actions */
+.pyqs-result-card{
+  display:flex;flex-direction:column;justify-content:space-between;gap:17px;min-height:180px;
+  margin:0;padding:20px!important;background:#fffefa!important;border:1px solid var(--hub-line)!important;
+  border-radius:17px!important;box-shadow:var(--hub-shadow)!important
+}
+.pyqs-result-card::before{content:none!important;display:none!important;background-image:none!important}
+.pyqs-result-card h3{margin:0 0 8px;color:#34362f;font-size:1rem}
+.pyqs-result-card .subject-code{margin:0;color:#777a70;font-size:.78rem}
+.pyqs-paper-count{margin:9px 0 0;color:#94643d;font-size:.78rem;font-weight:750}
+.pyqs-view-link{
+  display:inline-flex;align-items:center;justify-content:center;min-height:42px;padding:10px 15px;
+  color:#fff!important;background:var(--hub-accent);border:1px solid var(--hub-accent);border-radius:10px;
+  font-size:.82rem;font-weight:780;text-decoration:none
+}
+.pyqs-view-link:hover{background:var(--hub-accent-deep);border-color:var(--hub-accent-deep)}
+.pyqs-paper-card{
+  min-width:0;padding:20px;background:#fffefa;border:1px solid var(--hub-line);
+  border-radius:17px;box-shadow:var(--hub-shadow)
+}
+.pyqs-paper-card h3{margin:0 0 13px;color:#34362f;font-size:1rem;line-height:1.45}
+.pyqs-paper-meta{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.pyqs-paper-meta span{
+  display:inline-flex;align-items:center;padding:6px 9px;color:#777a70;background:#f3f1eb;
+  border:1px solid #e8e5dc;border-radius:8px;font-size:.72rem;font-weight:650
+}
+.pyqs-paper-card .paper-actions{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.pyqs-paper-card .view-paper-btn,.pyqs-paper-card .download-paper-btn{
+  display:inline-flex;align-items:center;justify-content:center;flex:1 1 150px;min-height:42px;
+  padding:10px 14px;border:1px solid transparent;border-radius:10px;font-size:.8rem;font-weight:780;
+  text-decoration:none
+}
+.pyqs-paper-card .view-paper-btn{color:#fff;background:#4d5148}
+.pyqs-paper-card .download-paper-btn{color:#fff;background:var(--hub-accent)}
+.pyqs-paper-card .view-paper-btn:hover{background:#30332d}
+.pyqs-paper-card .download-paper-btn:hover{background:var(--hub-accent-deep)}
+.pyqs-empty-state{
+  grid-column:1/-1;margin:0;padding:22px;color:#777a70;background:#fffefa;
+  border:1px dashed #d8d3c7;border-radius:14px;text-align:center;line-height:1.6
+}
+@media(max-width:640px){
+  .pyqs-result-card,.pyqs-paper-card{padding:17px!important}
+  .pyqs-paper-card .paper-actions{flex-direction:column}
+  .pyqs-paper-card .view-paper-btn,.pyqs-paper-card .download-paper-btn{width:100%}
+}
+
