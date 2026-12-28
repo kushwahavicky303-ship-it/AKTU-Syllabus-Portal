@@ -568,3 +568,166 @@ body{padding:72px 0 0!important}
   .portal-search-status{display:none!important}
   html{scroll-padding-top:125px!important}
 }
+
+
+/* =========================================================
+   PROFESSIONAL COLOR & INTERACTION PASS
+   Academic navy • clean white surfaces • warm saffron actions
+========================================================= */
+:root{
+  --hub-blue:#244d75;
+  --hub-blue-deep:#193955;
+  --hub-blue-soft:#eaf1f7;
+  --hub-blue-line:#d6e1eb;
+  --hub-accent:#c8752c;
+  --hub-accent-deep:#a95d1e;
+  --hub-accent-soft:#f8ecdf;
+  --hub-bg:#f4f5f6;
+  --hub-surface:#ffffff;
+  --hub-surface-soft:#eef2f5;
+  --hub-ink:#202b36;
+  --hub-muted:#687684;
+  --hub-line:#dfe5e9;
+  --hub-shadow:0 8px 24px rgba(25,47,66,.055);
+  --hub-shadow-hover:0 15px 32px rgba(25,47,66,.12);
+}
+body{background:var(--hub-bg);color:var(--hub-ink)}
+/* Main navigation: clear, confident academic blue */
+#hub-header{
+  color:#fff!important;background:linear-gradient(105deg,#193955,#244d75)!important;
+  border-bottom:3px solid #d18a45!important;
+  box-shadow:0 7px 22px rgba(19,47,70,.16)!important;
+}
+#hub-header .hub-logo{color:#fff!important}
+#hub-header .hub-logo::before{
+  color:#244d75!important;background:#fff!important;border-color:rgba(255,255,255,.7)!important;
+  box-shadow:0 4px 12px rgba(0,0,0,.13)!important
+}
+#hub-header .hub-logo span{color:#d8e4ed!important}
+#hubNav a{color:#e4edf4!important;border-color:transparent!important}
+#hubNav a:hover{
+  color:#fff!important;background:rgba(255,255,255,.11)!important;
+  border-color:rgba(255,255,255,.12)!important;transform:translateY(-1px)
+}
+#hubNav a.active{
+  color:#fff!important;background:rgba(255,255,255,.16)!important;
+  border-color:rgba(255,255,255,.2)!important
+}
+#hubNav .hub-btn{
+  color:#25384a!important;background:#f0b36d!important;border-color:#f0b36d!important;
+  box-shadow:0 4px 12px rgba(8,25,40,.13)!important
+}
+#hubNav .hub-btn:hover{color:#fff!important;background:#c8752c!important;border-color:#c8752c!important}
+#hubMenu{background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.24)!important}
+#hubMenu i{background:#fff!important}
+/* Search sits on a clean pale-blue strip, with a clear focus state */
+.portal-topbar{background:#edf1f4!important;border-bottom:1px solid #dce4ea!important}
+.portal-search{
+  color:#526779!important;background:#fff!important;border-color:#d5dfe7!important;
+  box-shadow:0 3px 10px rgba(29,56,78,.045)!important;
+  transition:border-color var(--hub-ease),box-shadow var(--hub-ease),transform var(--hub-ease)
+}
+.portal-search:focus-within{
+  border-color:#7194b2!important;box-shadow:0 0 0 4px rgba(36,77,117,.1)!important
+}
+.portal-search input::placeholder{color:#8998a5!important}
+.portal-search kbd{color:#536b7e!important;background:#edf2f6!important;border-color:#dbe4eb!important}
+/* Hero remains light so the main heading and message stay readable */
+.hero{background:linear-gradient(135deg,#f5f7f8 0%,#fff 64%,#eaf0f4 100%)!important}
+.hero .hero-main-title{color:#1e3447!important}
+.hero .welcome-tagline,.hero .hero-tag{color:#8c5727!important}
+.hero .hero-text>p:not(.welcome-tagline):not(.university-full-name){color:#617181!important}
+.hero-overview{background:#fff!important;border-color:#dfe6eb!important;box-shadow:0 16px 38px rgba(28,54,75,.09)!important}
+.overview-label,.overview-item>span{color:var(--hub-blue)!important}
+.overview-item>span{background:var(--hub-blue-soft)!important}
+.overview-item{border-color:#e8edf1!important}
+/* Section backgrounds help users understand page hierarchy */
+.academic-section{background:#eef3f7!important}
+.resources-section{background:#f5f3ee!important}
+.about,.statistics-section{background:#fff!important}
+.academic-heading h2,.resources-heading h2,.about-text h2,
+.subjects-section>h2,.pyqs-heading h1,.pyqs-heading h2,
+.years h1,.semester-header h1{color:#203b52!important}
+.academic-heading p,.resources-heading p{color:#687b8b!important}
+/* Academic-year controls use blue to distinguish study navigation */
+.year-sidebar,.year-content{background:#fff!important;border-color:#dce5ec!important}
+.year-tab{background:#f5f8fa!important;color:#43586a!important}
+.year-tab:hover,.year-tab.active{
+  color:#1d4b70!important;background:var(--hub-blue-soft)!important;
+  border-color:#c9d9e6!important;transform:translateY(-2px)!important
+}
+.year-tab.active>span{color:#fff!important;background:var(--hub-blue)!important}
+.panel-label{color:#527895!important}
+.semester-card{background:#fff!important;border-color:#dfe6eb!important}
+.semester-card::before{color:var(--hub-blue)!important;background:var(--hub-blue-soft)!important}
+.semester-card span{color:var(--hub-blue)!important}
+.semester-card:hover{border-color:#9eb8cc!important;box-shadow:var(--hub-shadow-hover)!important}
+/* White cards, blue hover edge and restrained lift */
+.resource-card,.year-card,.subject-card,.pyqs-form-group,.pyqs-container>div,
+.pyqs-result-card,.pyqs-paper-card,.unit-card,.auth-card,.contact-form-section,
+.highlight-item,.stat-card{
+  background:#fff!important;border-color:#dfe5e9!important;
+  box-shadow:var(--hub-shadow)!important;
+  transition:border-color var(--hub-ease),box-shadow var(--hub-ease),transform var(--hub-ease)!important
+}
+.resource-card:hover,.year-card:hover,.subject-card:hover,.pyqs-result-card:hover,
+.pyqs-paper-card:hover,.highlight-item:hover,.stat-card:hover{
+  border-color:#a9bfd0!important;box-shadow:var(--hub-shadow-hover)!important;
+  transform:translateY(-3px)!important
+}
+.resource-card h3,.subject-card h3,.subject-card h4,.pyqs-result-card h3,
+.pyqs-paper-card h3{color:#263f54!important}
+.resource-card p,.subject-card p{color:#6e7b86!important}
+.resource-card a{color:var(--hub-blue)!important}
+.resource-card a:hover{color:var(--hub-accent-deep)!important}
+.highlight-item h3,.stat-card h2{color:var(--hub-blue)!important}
+/* Form controls: blue focus for academic tools */
+.subject-search input,.pyqs-form-group select,.pyqs-form-group input,
+.auth-card input,.contact-form-section input,.contact-form-section textarea{
+  background:#fbfcfd!important;border-color:#d8e1e8!important;
+  transition:border-color var(--hub-ease),box-shadow var(--hub-ease)
+}
+.subject-search input:focus,.pyqs-form-group select:focus,.pyqs-form-group input:focus,
+.auth-card input:focus,.contact-form-section input:focus,.contact-form-section textarea:focus{
+  border-color:#7194b2!important;box-shadow:0 0 0 4px rgba(36,77,117,.1)!important;outline:0!important
+}
+.subject-search label,.pyqs-form-group label,.auth-card label,
+.contact-form-section label,.contact-form-section .form-group label{color:#40576a!important}
+/* Button hierarchy: blue for navigation/view, saffron for primary submit/download */
+.hero .hero-btn,.auth-btn,#submitBtn,.pyqs-view-link{
+  color:#fff!important;background:var(--hub-blue)!important;border-color:var(--hub-blue)!important;
+  box-shadow:0 5px 13px rgba(36,77,117,.14)!important;
+  transition:background var(--hub-ease),border-color var(--hub-ease),box-shadow var(--hub-ease),transform var(--hub-ease)!important
+}
+.hero .hero-btn:hover,.auth-btn:hover,#submitBtn:hover,.pyqs-view-link:hover{
+  color:#fff!important;background:var(--hub-blue-deep)!important;border-color:var(--hub-blue-deep)!important;
+  box-shadow:0 9px 18px rgba(36,77,117,.2)!important;transform:translateY(-2px)!important
+}
+.pdf-link,.view-paper-btn,.back-link{
+  color:var(--hub-blue)!important;background:var(--hub-blue-soft)!important;border-color:#d5e1ea!important
+}
+.pdf-link:hover,.view-paper-btn:hover,.back-link:hover{
+  color:#fff!important;background:var(--hub-blue)!important;border-color:var(--hub-blue)!important
+}
+.pyqs-paper-card .view-paper-btn{color:#fff!important;background:var(--hub-blue)!important}
+.pyqs-paper-card .view-paper-btn:hover{background:var(--hub-blue-deep)!important}
+.pyqs-paper-card .download-paper-btn{color:#fff!important;background:var(--hub-accent)!important}
+.pyqs-paper-card .download-paper-btn:hover{background:var(--hub-accent-deep)!important}
+.coming-soon{color:#80572f!important;background:#f7eee3!important;border-color:#ead9c5!important}
+/* Footer closes the experience with the same academic blue as the header */
+#hub-footer{color:#dce7ef!important;background:#193955!important;border-top:3px solid #d18a45!important}
+#hub-footer strong{color:#fff!important}
+#hub-footer a{color:#d5e5f1!important}
+#hub-footer a:hover{color:#f0b36d!important}
+#hub-footer p{color:#c0d0dc!important}
+/* Consistent keyboard focus and reduced-motion support */
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,
+textarea:focus-visible,summary:focus-visible{
+  outline:3px solid rgba(36,77,117,.28)!important;outline-offset:3px!important
+}
+@media(hover:hover){
+  #hubNav a:not(.hub-btn):hover{transform:translateY(-1px)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
+}
