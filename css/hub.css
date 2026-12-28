@@ -780,3 +780,47 @@ textarea:focus-visible,summary:focus-visible{
 .year-sidebar .year-tab:focus-visible{
   outline:3px solid rgba(36,77,117,.28)!important;outline-offset:3px!important;
 }
+
+
+/* FINAL OVERRIDE: homepage academic year selector */
+#years .year-sidebar button.year-tab{
+  color:#304a60!important;
+  background:#f2f6f9!important;
+  border:1px solid #dce6ed!important;
+  box-shadow:0 2px 7px rgba(25,57,85,.06)!important;
+  transform:none!important;
+  opacity:1!important;
+}
+#years .year-sidebar button.year-tab h4{color:#304a60!important}
+#years .year-sidebar button.year-tab p{color:#718394!important;opacity:1!important}
+#years .year-sidebar button.year-tab>span{
+  color:#244d75!important;background:#dce8f1!important;
+}
+#years .year-sidebar button.year-tab:hover:not(.active){
+  color:#75451e!important;background:#fff0dd!important;
+  border:1px solid #e6b77f!important;
+  box-shadow:0 8px 18px rgba(174,104,40,.16)!important;
+  transform:translateY(-3px)!important;
+}
+#years .year-sidebar button.year-tab:hover:not(.active) h4{color:#75451e!important}
+#years .year-sidebar button.year-tab:hover:not(.active) p{color:#875f3a!important}
+#years .year-sidebar button.year-tab:hover:not(.active)>span{
+  color:#fff!important;background:#c8752c!important;
+}
+#years .year-sidebar button.year-tab.active,
+#years .year-sidebar button.year-tab.active:hover{
+  color:#fff!important;
+  background:linear-gradient(115deg,#244d75 0%,#193955 100%)!important;
+  border:1px solid #193955!important;
+  box-shadow:0 8px 20px rgba(25,57,85,.22)!important;
+  transform:translateY(-1px)!important;
+}
+#years .year-sidebar button.year-tab.active h4,
+#years .year-sidebar button.year-tab.active p{color:#fff!important}
+#years .year-sidebar button.year-tab.active p{opacity:.82!important}
+#years .year-sidebar button.year-tab.active>span{
+  color:#244d75!important;background:#fff!important;
+}
+#years .year-sidebar button.year-tab:focus-visible{
+  outline:3px solid rgba(36,77,117,.35)!important;outline-offset:3px!important;
+}
