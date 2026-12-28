@@ -13,7 +13,7 @@ document.addEventListener("DOMContentLoaded", () => {
         "(prefers-reduced-motion: reduce)"
     ).matches;
 
-    if (prefersReducedMotion) return;
+    if (prefersReducedMotion) {\n        document.querySelectorAll(".home-reveal, .home-card-reveal").forEach(el => el.classList.add("is-visible"));\n        return;\n    }
 
     // Elements that should reveal while scrolling
     const revealElements = [
