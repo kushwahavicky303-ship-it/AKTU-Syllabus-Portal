@@ -917,3 +917,37 @@ textarea:focus-visible,summary:focus-visible{
   .resources-container .resource-card *,
   .resources-container .resource-card::after{transition:none!important}
 }
+
+
+/* Fix resource-card content overlapping its photo banner */
+.resources-container .resource-card{
+  padding:180px 28px 26px!important;
+  min-height:390px!important;
+}
+.resources-container .resource-card .resource-icon{
+  display:none!important;
+}
+.resources-container .resource-card h3{
+  position:relative!important;
+  margin:0 0 10px!important;
+}
+.resources-container .resource-card p{
+  position:relative!important;
+  margin:0 0 20px!important;
+}
+.resources-container .resource-card>a{
+  position:relative!important;
+  margin-top:auto!important;
+}
+@media(max-width:700px){
+  .resources-container .resource-card{
+    min-height:360px!important;
+    padding:165px 22px 24px!important;
+  }
+}
+@media(max-width:500px){
+  .resources-container .resource-card{
+    min-height:345px!important;
+    padding:160px 20px 22px!important;
+  }
+}
