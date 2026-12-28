@@ -2498,3 +2498,40 @@ body.subject-page {
         margin-bottom: 12px;
     }
 }
+
+
+/* Fail-open responsive reveal: content must never disappear if JS/observer is delayed */
+.home-reveal,
+.home-card-reveal{
+  opacity:1!important;
+  visibility:visible!important;
+  transform:none!important;
+  filter:none!important;
+}
+body.motion-ready .home-reveal:not(.is-visible),
+body.motion-ready .home-card-reveal:not(.is-visible){
+  opacity:0!important;
+  visibility:visible!important;
+  transform:translate3d(0,22px,0)!important;
+  filter:blur(2px)!important;
+}
+body.motion-ready .home-reveal.is-visible,
+body.motion-ready .home-card-reveal.is-visible{
+  opacity:1!important;
+  visibility:visible!important;
+  transform:none!important;
+  filter:none!important;
+}
+@media(max-width:768px){
+  .academic-section,.resources-section,.about,.statistics-section{
+    display:block!important;
+    visibility:visible!important;
+    opacity:1!important;
+  }
+  .academic-layout,.year-sidebar,.year-content,.year-panel,
+  .resources-container,.resources-container .resource-card,
+  .about-content,.about-highlight,.statistics-container{
+    visibility:visible;
+  }
+  .resources-container .resource-card{opacity:1!important}
+}
