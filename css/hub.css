@@ -731,3 +731,52 @@ textarea:focus-visible,summary:focus-visible{
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{transition-duration:.01ms!important;animation-duration:.01ms!important}
 }
+
+
+/* Academic year selector: distinct default, hover and selected states */
+.year-sidebar .year-tab{
+  color:#314b60!important;
+  background:#f1f5f8!important;
+  border:1px solid #e0e8ee!important;
+  box-shadow:0 2px 6px rgba(25,57,85,.035)!important;
+  transform:translateY(0)!important;
+}
+.year-sidebar .year-tab h4{color:inherit!important}
+.year-sidebar .year-tab p{color:#718292!important}
+.year-sidebar .year-tab>span{
+  color:#315a7b!important;background:#dfeaf2!important;
+  transition:color .2s ease,background .2s ease,transform .2s ease!important;
+}
+@media(hover:hover){
+  .year-sidebar .year-tab:not(.active):hover{
+    color:#70431e!important;background:#fff1df!important;
+    border-color:#e8bd8e!important;box-shadow:0 7px 16px rgba(168,100,39,.12)!important;
+    transform:translateY(-2px)!important;
+  }
+  .year-sidebar .year-tab:not(.active):hover p{color:#805b3b!important}
+  .year-sidebar .year-tab:not(.active):hover>span{
+    color:#fff!important;background:#c8752c!important;transform:scale(1.04)!important;
+  }
+}
+.year-sidebar .year-tab.active{
+  color:#fff!important;background:linear-gradient(110deg,#244d75,#193955)!important;
+  border-color:#193955!important;box-shadow:0 7px 18px rgba(25,57,85,.2)!important;
+  transform:translateY(-1px)!important;
+}
+.year-sidebar .year-tab.active h4,
+.year-sidebar .year-tab.active p{color:#fff!important}
+.year-sidebar .year-tab.active p{opacity:.78}
+.year-sidebar .year-tab.active>span{
+  color:#244d75!important;background:#fff!important;
+  box-shadow:0 2px 7px rgba(0,0,0,.1)!important;
+}
+@media(hover:hover){
+  .year-sidebar .year-tab.active:hover{
+    background:linear-gradient(110deg,#193955,#102b43)!important;
+    border-color:#102b43!important;box-shadow:0 9px 20px rgba(16,43,67,.24)!important;
+    transform:translateY(-2px)!important;
+  }
+}
+.year-sidebar .year-tab:focus-visible{
+  outline:3px solid rgba(36,77,117,.28)!important;outline-offset:3px!important;
+}
