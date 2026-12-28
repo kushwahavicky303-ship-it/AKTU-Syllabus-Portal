@@ -1008,3 +1008,73 @@ textarea:focus-visible,summary:focus-visible{
     opacity:1!important;animation:none!important;will-change:auto!important;
   }
 }
+
+
+/* First-year semester navigation and subject resource cards */
+.semester-quick-actions{
+  width:min(1120px,calc(100% - 40px));
+  margin:0 auto 22px;
+  display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;
+}
+.semester-back-home,.semester-back-year{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  min-height:44px;padding:10px 17px;border-radius:12px;
+  font-weight:750;text-decoration:none!important;
+  transition:transform .22s ease,background .22s ease,color .22s ease,box-shadow .22s ease,border-color .22s ease;
+}
+.semester-back-home{
+  color:#fff!important;background:#193955;border:1px solid #193955;
+  box-shadow:0 5px 14px rgba(25,57,85,.14);
+}
+.semester-back-home span{font-size:1.2rem;transition:transform .22s ease}
+.semester-back-home:hover,.semester-back-home:focus-visible{
+  color:#fff!important;background:#c8752c;border-color:#c8752c;
+  transform:translateY(-2px);box-shadow:0 9px 20px rgba(200,117,44,.2);
+}
+.semester-back-home:hover span{transform:translateX(-4px)}
+.semester-back-year{
+  color:#244d75!important;background:#edf3f7;border:1px solid #d8e3eb;
+}
+.semester-back-year:hover,.semester-back-year:focus-visible{
+  color:#75451e!important;background:#fff0dd;border-color:#e9c69f;transform:translateY(-2px);
+}
+.semester-header .semester-quick-actions{margin-bottom:20px}
+.semester-header .semester-hero-copy{max-width:850px;margin:0 auto}
+.semester-header .semester-hero-copy p{margin-top:8px}
+.subjects-section .subjects-container,
+.subjects-section .subjects-grid{
+  align-items:stretch;
+}
+.subjects-section .subject-card{
+  display:flex;flex-direction:column;align-items:flex-start;
+  min-height:205px;padding:24px;border-radius:18px;
+  border:1px solid #dce5ec;background:linear-gradient(155deg,#fff,#fbfdff);
+  box-shadow:0 8px 22px rgba(25,57,85,.055);
+  transition:transform .28s ease,border-color .25s ease,box-shadow .28s ease;
+}
+.subjects-section .subject-card:hover{
+  transform:translateY(-5px);border-color:#c8752c;
+  box-shadow:0 16px 30px rgba(25,57,85,.12);
+}
+.subjects-section .subject-card h3{color:#203b52;line-height:1.4}
+.subjects-section .subject-card p{color:#6e7b86}
+.subjects-section .subject-card>a{
+  display:inline-flex;align-items:center;gap:8px;margin-top:auto;
+  padding:10px 14px;border-radius:10px;
+  color:#fff!important;background:#244d75;text-decoration:none!important;
+  font-weight:750;transition:background .2s ease,transform .2s ease;
+}
+.subjects-section .subject-card>a::after{content:"→";transition:transform .2s ease}
+.subjects-section .subject-card>a:hover{
+  background:#c8752c;transform:translateY(-1px);
+}
+.subjects-section .subject-card>a:hover::after{transform:translateX(4px)}
+@media(max-width:700px){
+  .semester-quick-actions{width:calc(100% - 32px);margin-bottom:16px}
+  .semester-back-home,.semester-back-year{min-height:42px;padding:9px 12px;font-size:.88rem}
+  .subjects-section .subject-card{min-height:unset;padding:20px}
+}
+@media(prefers-reduced-motion:reduce){
+  .semester-back-home,.semester-back-year,.subjects-section .subject-card,
+  .subjects-section .subject-card>a{transition:none}
+}
