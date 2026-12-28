@@ -824,3 +824,96 @@ textarea:focus-visible,summary:focus-visible{
 #years .year-sidebar button.year-tab:focus-visible{
   outline:3px solid rgba(36,77,117,.35)!important;outline-offset:3px!important;
 }
+
+
+/* Learning resource cards: consistent action alignment and hover feedback */
+.resources-container .resource-card{
+  position:relative!important;
+  display:flex!important;
+  flex-direction:column!important;
+  align-items:flex-start!important;
+  min-height:300px!important;
+  padding:30px 28px 26px!important;
+  overflow:hidden!important;
+  background:linear-gradient(155deg,#fff 0%,#fbfdff 100%)!important;
+  border:1px solid #dce5ec!important;
+  border-radius:20px!important;
+  box-shadow:0 7px 22px rgba(25,57,85,.055)!important;
+  transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease,background .28s ease!important;
+}
+.resources-container .resource-card::after{
+  content:""!important;
+  position:absolute!important;
+  inset:0 auto 0 0!important;
+  width:4px!important;
+  background:#dce7ef!important;
+  opacity:0!important;
+  transform:scaleY(.35)!important;
+  transform-origin:center!important;
+  transition:opacity .25s ease,transform .28s ease,background .25s ease!important;
+}
+.resources-container .resource-card:hover,
+.resources-container .resource-card:focus-within{
+  transform:translateY(-7px)!important;
+  background:#fff!important;
+  border-color:#9db8cc!important;
+  box-shadow:0 18px 36px rgba(25,57,85,.14)!important;
+}
+.resources-container .resource-card:hover::after,
+.resources-container .resource-card:focus-within::after{
+  opacity:1!important;transform:scaleY(1)!important;background:#c8752c!important;
+}
+.resources-container .resource-card .resource-icon{
+  display:grid!important;place-items:center!important;
+  width:54px!important;height:54px!important;margin-bottom:22px!important;
+  border-radius:15px!important;background:#eaf1f7!important;
+  transition:transform .28s ease,background .28s ease!important;
+}
+.resources-container .resource-card:hover .resource-icon,
+.resources-container .resource-card:focus-within .resource-icon{
+  transform:translateY(-3px) scale(1.05)!important;background:#fff0df!important;
+}
+.resources-container .resource-card h3{
+  margin:0 0 10px!important;color:#203b52!important;
+  font-size:1.12rem!important;line-height:1.35!important;
+}
+.resources-container .resource-card p{
+  flex:1 1 auto!important;margin:0 0 22px!important;
+  color:#687b8b!important;font-size:.91rem!important;line-height:1.7!important;
+}
+.resources-container .resource-card>a{
+  display:inline-flex!important;align-items:center!important;justify-content:flex-start!important;
+  gap:9px!important;margin-top:auto!important;padding:9px 0!important;
+  color:#244d75!important;font-weight:780!important;text-decoration:none!important;
+  transition:color .22s ease,gap .25s ease!important;
+}
+.resources-container .resource-card>a:hover,
+.resources-container .resource-card>a:focus-visible{
+  color:#a95d1e!important;gap:13px!important;
+}
+.resources-container .resource-card .resource-arrow{
+  display:inline-flex!important;align-items:center!important;justify-content:center!important;
+  width:27px!important;height:27px!important;flex:0 0 27px!important;
+  border-radius:50%!important;background:#eaf1f7!important;color:#244d75!important;
+  line-height:1!important;font-size:1rem!important;
+  transition:transform .25s ease,background .25s ease,color .25s ease,box-shadow .25s ease!important;
+}
+.resources-container .resource-card:hover .resource-arrow,
+.resources-container .resource-card>a:focus-visible .resource-arrow{
+  transform:translateX(5px)!important;background:#c8752c!important;color:#fff!important;
+  box-shadow:0 4px 10px rgba(200,117,44,.2)!important;
+}
+.resources-container .resource-card:nth-child(2):hover{
+  border-color:#d6ad83!important;
+}
+.resources-container .resource-card:nth-child(2):hover .resource-icon{
+  background:#fff0df!important;
+}
+@media(max-width:700px){
+  .resources-container .resource-card{min-height:250px!important;padding:24px 22px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .resources-container .resource-card,
+  .resources-container .resource-card *,
+  .resources-container .resource-card::after{transition:none!important}
+}
