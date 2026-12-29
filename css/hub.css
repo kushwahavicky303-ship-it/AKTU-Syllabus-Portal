@@ -1148,3 +1148,43 @@ textarea:focus-visible,summary:focus-visible{
 @media(prefers-reduced-motion:reduce){
   .available-paper-card,.available-paper-actions a{transition:none}
 }
+
+
+/* Mobile dropdown contrast fix
+   The desktop navbar uses pale text on navy; the mobile dropdown uses a light surface.
+   Keep the desktop colours unchanged and give mobile links a dark, readable palette. */
+@media (max-width: 980px) {
+  #hubNav {
+    background: #fffefa !important;
+    opacity: 1 !important;
+  }
+
+  #hubNav a:not(.hub-btn) {
+    color: #34485c !important;
+    -webkit-text-fill-color: #34485c !important;
+    background: transparent !important;
+    border-color: transparent !important;
+    line-height: 1.35 !important;
+  }
+
+  #hubNav a:not(.hub-btn):hover,
+  #hubNav a:not(.hub-btn):focus-visible {
+    color: #193955 !important;
+    -webkit-text-fill-color: #193955 !important;
+    background: #edf3f7 !important;
+    border-color: #d6e1eb !important;
+  }
+
+  #hubNav a.active:not(.hub-btn) {
+    color: #193955 !important;
+    -webkit-text-fill-color: #193955 !important;
+    background: #e8f0f6 !important;
+    border-color: #d6e1eb !important;
+  }
+
+  #hubNav li:has(.hub-btn) {
+    margin-top: 6px !important;
+    padding-top: 7px !important;
+    border-top: 1px solid #e7e9e7 !important;
+  }
+}
