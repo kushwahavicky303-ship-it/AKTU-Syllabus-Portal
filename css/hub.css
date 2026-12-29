@@ -1148,3 +1148,83 @@ textarea:focus-visible,summary:focus-visible{
 @media(prefers-reduced-motion:reduce){
   .available-paper-card,.available-paper-actions a{transition:none}
 }
+
+
+/* Final mobile menu readability override.
+   This must stay after the theme rules above: desktop links are light on navy,
+   but the mobile dropdown is a light panel and therefore needs dark link text. */
+@media (max-width: 980px) {
+  #hub-header #hubNav {
+    display: none !important;
+    position: absolute !important;
+    top: calc(100% + 7px) !important;
+    right: 12px !important;
+    left: auto !important;
+    width: min(320px, calc(100vw - 24px)) !important;
+    max-height: min(72vh, 560px) !important;
+    overflow-y: auto !important;
+    padding: 8px !important;
+    background: #fffefa !important;
+    border: 1px solid #dfe5e9 !important;
+    border-radius: 15px !important;
+    box-shadow: 0 17px 36px rgba(42, 39, 31, .16) !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+  }
+
+  #hub-header #hubNav.open {
+    display: block !important;
+  }
+
+  #hub-header #hubNav ul {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 3px !important;
+  }
+
+  #hub-header #hubNav a:not(.hub-btn),
+  #hub-header #hubNav a:not(.hub-btn):link,
+  #hub-header #hubNav a:not(.hub-btn):visited {
+    display: flex !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    padding: 11px 13px !important;
+    color: #263f54 !important;
+    -webkit-text-fill-color: #263f54 !important;
+    background: transparent !important;
+    border: 1px solid transparent !important;
+    border-radius: 10px !important;
+    opacity: 1 !important;
+    visibility: visible !important;
+    filter: none !important;
+    text-shadow: none !important;
+    font-size: .9rem !important;
+    font-weight: 700 !important;
+  }
+
+  #hub-header #hubNav a:not(.hub-btn):hover,
+  #hub-header #hubNav a:not(.hub-btn):focus-visible,
+  #hub-header #hubNav a.active:not(.hub-btn) {
+    color: #193955 !important;
+    -webkit-text-fill-color: #193955 !important;
+    background: #eaf1f7 !important;
+    border-color: #d6e1eb !important;
+  }
+
+  #hub-header #hubNav li:has(.hub-btn) {
+    margin: 6px 0 0 !important;
+    padding-top: 7px !important;
+    border-top: 1px solid #e7e9e7 !important;
+  }
+
+  #hub-header #hubNav .hub-btn {
+    display: flex !important;
+    justify-content: center !important;
+    width: 100% !important;
+    min-height: 44px !important;
+    opacity: 1 !important;
+  }
+}
