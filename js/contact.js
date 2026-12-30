@@ -1,6 +1,10 @@
-
 const contactForm = document.getElementById("contactForm");
 const formMessage = document.getElementById("formMessage");
+const submitButton = document.getElementById("submitBtn");
+
+const isLocalDevelopment = ["localhost", "127.0.0.1"].includes(window.location.hostname);
+const configuredApiBase = window.AKTU_API_BASE_URL || (isLocalDevelopment ? "http://localhost:8080" : "");
+const apiBaseUrl = configuredApiBase.replace(/\/+$/, "");
 
 contactForm.addEventListener("submit", async function (event) {
     event.preventDefault();
@@ -10,10 +14,13 @@ contactForm.addEventListener("submit", async function (event) {
     const subject = document.getElementById("subject").value.trim();
     const message = document.getElementById("message").value.trim();
 
-    const submitButton = contactForm.querySelector('button[type="submit"]');
+    if (name.length < 2 || !email || subject.length < 3 || message.length < 10) {
+        showMessage("Please check your details. Name, email, subject and a message of at least 10 characters are required.", "red");
+        return;
+    }
 
-    if (name.length < 2 || subject.length < 3 || message.length < 10) {
-        showMessage("Please check your form details.", "red");
+    if (!apiBaseUrl) {
+        showMessage("Contact submissions are not connected on this deployment yet. Please try again later.", "red");
         return;
     }
 
@@ -21,7 +28,7 @@ contactForm.addEventListener("submit", async function (event) {
     submitButton.textContent = "Submitting...";
 
     try {
-        const response = await fetch("http://localhost:8080/api/contact", {
+        const response = await fetch(`${apiBaseUrl}/api/contact`, {
             method: "POST",
             headers: {
                 "Content-Type": "application/json"
@@ -34,22 +41,29 @@ contactForm.addEventListener("submit", async function (event) {
             })
         });
 
+        const responseData = await response.json().catch(() => ({}));
+
         if (!response.ok) {
-            const errorData = await response.json();
-
-            const errorText = errorData.detail ||
-                errorData.message ||
-                "Please check your form details.";
-
-            throw new Error(errorText);
+            const fieldErrors = responseData.errors && typeof responseData.errors === "object"
+                ? Object.values(responseData.errors).join(" ")
+                : "";
+            throw new Error(
+                responseData.detail ||
+                responseData.message ||
+                fieldErrors ||
+                "Your message could not be submitted. Please check the details and try again."
+            );
         }
 
         showMessage("Your message has been submitted successfully!", "green");
         contactForm.reset();
 
     } catch (error) {
-        showMessage(error.message || "Unable to submit. Please try again.", "red");
-        console.error(error);
+        const messageText = error instanceof TypeError
+            ? "Unable to reach the contact service. Please check that the backend is running and try again."
+            : error.message || "Unable to submit your message. Please try again.";
+        showMessage(messageText, "red");
+        console.error("Contact form submission failed:", error);
 
     } finally {
         submitButton.disabled = false;
