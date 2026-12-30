@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#12345a">
+  <title>AI Study Assistant | AKTU Academic Hub</title>
+  <meta name="description" content="Learn, ask questions and get step-by-step study support with the AKTU Academic Hub AI Study Assistant.">
+  <link rel="stylesheet" href="style.css?v=homepage-card-hover-fix-20261230">
+  <link rel="stylesheet" href="css/hub.css?v=homepage-card-hover-fix-20261230">
+  <link rel="stylesheet" href="css/ai-study.css?v=separate-ai-page-1">
+</head>
+<body class="ai-study-page">
+  <main class="study-app" id="ai-assistant">
+    <aside class="study-sidebar" id="studySidebar" aria-label="Study assistant sidebar">
+      <div class="study-sidebar-top">
+        <a class="study-mini-brand" href="index.html" aria-label="AKTU Academic Hub home"><span>AK</span><b>AKTU Study</b></a>
+        <button class="study-icon-btn study-close-sidebar" id="closeStudySidebar" type="button" aria-label="Close sidebar">×</button>
+      </div>
+      <button class="study-new-chat" id="newChatBtn" type="button"><span>＋</span> New chat</button>
+      <nav class="study-primary-nav">
+        <a class="study-hub-home" href="index.html" aria-label="Return to AKTU Academic Hub homepage"><span class="study-home-ai">⌂</span><span class="study-home-copy"><b>AKTU Home</b><small>Back to Academic Hub</small></span><span class="study-home-arrow">↗</span></a>
+        <a href="index.html#resources"><span>▧</span> Study resources</a>
+        <a href="pyqs.html"><span>▤</span> Previous papers</a>
+      </nav>
+      <div class="study-history">
+        <div class="study-history-heading">Your chats</div>
+        <div id="chatHistoryList" class="study-history-list"><p class="study-empty-history">Your conversations will appear here.</p></div>
+      </div>
+      <div class="study-sidebar-bottom"><span class="study-user-mark">AK</span><span><b>AKTU Academic Hub</b><small>AI Study Assistant</small></span></div>
+    </aside>
+
+    <div class="study-main">
+      <header class="study-page-header">
+        <div class="study-page-heading">
+          <div class="study-page-emblem">✦</div>
+          <div><span>AKTU ACADEMIC HUB</span><h1>AI Study Assistant</h1><p>Your personal space to ask, learn and understand.</p></div>
+        </div>
+        <a class="study-back-home" href="index.html"><span>←</span> Back to Home</a>
+        <button class="study-icon-btn study-mobile-menu" id="openStudySidebar" type="button" aria-label="Open sidebar">☰</button>
+      </header>
+      <section class="study-conversation">
+        <div class="study-conversation-inner">
+          <div class="study-welcome" id="studyWelcome">
+            <div class="study-welcome-mark">✦</div>
+            <h2>What can I help you learn?</h2>
+            <p>Ask any question or give me a task. I can help you understand concepts, solve doubts and learn step by step.</p>
+            <div class="study-prompt-grid">
+              <button class="study-prompt" type="button">Teach me linked lists in Java with a dry run</button>
+              <button class="study-prompt" type="button">Explain DBMS normalization with examples</button>
+              <button class="study-prompt" type="button">Prepare a 7-mark AKTU answer on cloud computing</button>
+              <button class="study-prompt" type="button">Give me a step-by-step BFS and DFS explanation</button>
+            </div>
+          </div>
+          <div class="study-messages" id="chatMessages" aria-live="polite"></div>
+        </div>
+      </section>
+      <div class="study-composer-area">
+        <form id="chatForm" class="study-composer">
+          <textarea id="questionInput" rows="1" maxlength="4000" placeholder="Message your study assistant..." aria-label="Message your study assistant" required></textarea>
+          <button id="sendBtn" type="submit" aria-label="Send message"><span>↑</span></button>
+        </form>
+        <p>AI responses will be available after the secure AI service is connected. Verify important academic information.</p>
+      </div>
+    </div>
+    <div class="study-sidebar-backdrop" id="studySidebarBackdrop"></div>
+  </main>
+  <script src="js/ai-study.js?v=separate-ai-page-1" defer></script>
+</body>
+</html>
