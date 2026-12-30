@@ -953,63 +953,8 @@ textarea:focus-visible,summary:focus-visible{
 }
 
 
-/* Premium motion design for the learning resource cards */
-@keyframes resourceCardEnter{
-  from{opacity:0;transform:translate3d(0,24px,0) scale(.985);filter:blur(3px)}
-  to{opacity:1;transform:translate3d(0,0,0) scale(1);filter:blur(0)}
-}
-.resources-container .resource-card{
-  opacity:0;
-  animation:resourceCardEnter .72s cubic-bezier(.2,.75,.25,1) forwards;
-  will-change:transform,opacity;
-  transform-origin:center bottom;
-}
-.resources-container .resource-card:nth-child(1){animation-delay:.08s}
-.resources-container .resource-card:nth-child(2){animation-delay:.2s}
-.resources-container .resource-card:nth-child(3){animation-delay:.32s}
-@media(hover:hover) and (prefers-reduced-motion:no-preference){
-  .resources-container .resource-card{
-    transition:
-      transform .42s cubic-bezier(.2,.75,.25,1),
-      box-shadow .42s ease,
-      border-color .3s ease,
-      background .3s ease!important;
-  }
-  .resources-container .resource-card:hover,
-  .resources-container .resource-card:focus-within{
-    transform:translate3d(0,-9px,0) scale(1.012)!important;
-    box-shadow:0 24px 48px rgba(24,54,78,.17)!important;
-  }
-  .resources-container .resource-card h3{
-    transition:color .3s ease,transform .35s cubic-bezier(.2,.75,.25,1)!important;
-  }
-  .resources-container .resource-card:hover h3,
-  .resources-container .resource-card:focus-within h3{
-    color:#173d5b!important;transform:translateX(3px)!important;
-  }
-  .resources-container .resource-card p{
-    transition:color .3s ease!important;
-  }
-  .resources-container .resource-card:hover p,
-  .resources-container .resource-card:focus-within p{
-    color:#526a7d!important;
-  }
-  .resources-container .resource-card .resource-arrow{
-    transition:transform .35s cubic-bezier(.2,.75,.25,1),background .25s ease,color .25s ease,box-shadow .25s ease!important;
-  }
-  .resources-container .resource-card:hover .resource-arrow,
-  .resources-container .resource-card:focus-within .resource-arrow{
-    transform:translateX(7px) rotate(-8deg)!important;
-    box-shadow:0 6px 14px rgba(200,117,44,.24)!important;
-  }
-}
-@media(prefers-reduced-motion:reduce){
-  .resources-container .resource-card{
-    opacity:1!important;animation:none!important;will-change:auto!important;
-  }
-}
-
-
+/* Homepage resource cards use the shared reveal animation from style.css.
+   Keep hover motion separate and avoid competing scale/keyframe transforms. */
 /* First-year semester navigation and subject resource cards */
 .semester-quick-actions{
   width:min(1120px,calc(100% - 40px));
@@ -1226,5 +1171,46 @@ textarea:focus-visible,summary:focus-visible{
     width: 100% !important;
     min-height: 44px !important;
     opacity: 1 !important;
+  }
+}
+
+
+/* Homepage card motion: one reveal system, restrained hover lift, no scaling */
+.resources-container .resource-card{
+  animation:none!important;
+  will-change:auto!important;
+}
+#resources .resource-card::before,
+#resources .resource-card:hover::before,
+#resources .resource-card:focus-within::before{
+  transform:none!important;
+  transition:none!important;
+}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+  #years .year-sidebar button.year-tab:hover:not(.active),
+  #years .year-sidebar button.year-tab.active:hover{
+    transform:translateY(-2px)!important;
+  }
+  #years .semester-grid .semester-card:hover{
+    transform:translateY(-3px)!important;
+  }
+  #resources .resources-container .resource-card:hover,
+  #resources .resources-container .resource-card:focus-within{
+    transform:translateY(-3px)!important;
+  }
+  #resources .resources-container .resource-card:hover .resource-icon,
+  #resources .resources-container .resource-card:focus-within .resource-icon{
+    transform:translateY(-2px)!important;
+  }
+  #about .about-highlight .highlight-item:hover,
+  #statistics .statistics-container .stat-card:hover{
+    transform:translateY(-3px)!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  #resources .resource-card,
+  #resources .resource-card::before,
+  #resources .resource-card *{
+    transition:none!important;
   }
 }
