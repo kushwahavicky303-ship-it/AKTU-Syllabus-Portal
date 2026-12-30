@@ -75,7 +75,7 @@
 .study-back-home{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid #dce4ec;border-radius:10px;background:#fff;color:#173b62;text-decoration:none;font-size:12px;font-weight:700;transition:background .2s,border-color .2s,transform .2s}
 .study-back-home:hover{background:#f1f6fb;border-color:#bdccda;transform:translateY(-1px)}
 .study-back-home span{font-size:17px}
-.study-mobile-menu{display:none}
+.study-mobile-menu{display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:0 0 42px;border:1px solid #dce4ec;border-radius:12px;background:#fff;color:#173b62;font-size:20px;cursor:pointer}
 .ai-study-page .study-conversation{min-height:400px}
 .ai-study-page .study-welcome{margin:7vh auto 0}
 .ai-study-page .study-welcome h2{font-size:clamp(26px,3vw,35px);color:#183653;letter-spacing:-1px;margin:0 0 12px}
@@ -92,7 +92,7 @@
  .study-page-heading p{font-size:10px}
  .study-back-home{padding:8px 10px;font-size:0;gap:0}
  .study-back-home span{font-size:20px}
- .study-mobile-menu{display:none}
+ .study-mobile-menu{display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 40px;border:1px solid #dce4ec;border-radius:11px;background:#fff;color:#173b62;font-size:19px;cursor:pointer}
  .ai-study-page .study-conversation-inner{padding-top:25px}
  .ai-study-page .study-welcome{margin:5vh auto 0}
 }
@@ -130,3 +130,14 @@
 .ai-study-page.dark-mode .study-settings-header p,.ai-study-page.dark-mode .study-setting-row small,.ai-study-page.dark-mode .study-settings-note{color:#aab2bc}
 .ai-study-page.dark-mode .study-setting-row select{background:#171a1f;color:#e7e9ec;border-color:#4a525d}
 @media(max-width:600px){.study-settings-panel{max-height:88vh;border-radius:17px}.study-settings-header{padding:19px 18px 15px}.study-settings-content{padding:5px 18px 12px}.study-settings-footer{padding:12px 18px 16px}.study-setting-row{gap:10px}.study-setting-row select{max-width:120px}}
+
+/* Mobile access fixes: keep sidebar trigger and microphone visible */
+@media(max-width:760px){
+ .ai-study-page .study-page-header{display:flex;align-items:center;justify-content:space-between}
+ .ai-study-page .study-mobile-menu{display:inline-flex!important}
+ .ai-study-page .study-back-home{flex:0 0 38px;width:38px;height:38px;display:inline-flex;align-items:center;justify-content:center;padding:0}
+ .ai-study-page .study-mobile-menu{width:38px;height:38px;flex-basis:38px}
+ .ai-study-page .study-page-heading{flex:1}
+ .ai-study-page .study-composer .study-mic-btn{display:inline-flex!important;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 40px;font-size:18px;line-height:1}
+ .ai-study-page .study-composer #sendBtn{display:inline-flex;align-items:center;justify-content:center}
+}
