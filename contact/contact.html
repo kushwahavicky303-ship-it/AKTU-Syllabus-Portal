@@ -7,10 +7,10 @@
     <title>Contact Us | AKTU Academic Hub</title>
 
     <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="../css/hub.css">
     <link rel="stylesheet" href="contact.css">
-<link rel="stylesheet" href="../css/hub.css">
 </head>
-<body>
+<body class="contact-page">
 
 <header id="hub-header">
 <a class="hub-logo" href="../index.html">AKTU <span>Academic Hub</span></a>
@@ -28,22 +28,32 @@
 </header>
 
 <section class="contact-page-heading">
-    <h1>Contact Us</h1>
-    <p>AKTU Academic Hub</p>
+    <span class="contact-eyebrow">AKTU ACADEMIC HUB · SUPPORT</span>
+    <h1>Let's talk.</h1>
+    <p>Questions, feedback, or a resource you cannot find? Send us a message and help us make the hub better.</p>
 </section>
 
 <main class="contact-container">
 
     <section class="contact-info">
-        <h2>Get In Touch</h2>
-        <p>
-            Have any questions, suggestions or feedback?
-            We'd love to hear from you.
-        </p>
+        <h2>We're here to make your academic journey easier.</h2>
+        <p>Have a question about the portal, spotted a missing resource, or want to share an idea? Choose a topic and tell us a little more in your message.</p>
+
+        <ul class="contact-info-list">
+            <li><span class="contact-info-number">01</span><span>Subject or syllabus-related questions</span></li>
+            <li><span class="contact-info-number">02</span><span>Missing or unavailable PDF resources</span></li>
+            <li><span class="contact-info-number">03</span><span>Website feedback and suggestions</span></li>
+        </ul>
+
+        <div class="contact-tip">
+            <strong>A helpful tip</strong>
+            Mention the subject name, semester, and unit when reporting a missing study resource.
+        </div>
     </section>
 
     <section class="contact-form-section">
-        <h2>Send Us a Message</h2>
+        <h2>Send us a message</h2>
+        <p class="contact-form-intro">Fill in the details below. All fields are required.</p>
 
         <form id="contactForm">
 
@@ -69,7 +79,7 @@
 
             <button type="submit" id="submitBtn">Send Message</button>
 
-            <p id="formMessage"></p>
+            <p id="formMessage" role="status" aria-live="polite"></p>
 
         </form>
     </section>
