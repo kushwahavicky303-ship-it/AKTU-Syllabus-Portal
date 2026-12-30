@@ -141,3 +141,23 @@
  .ai-study-page .study-composer .study-mic-btn{display:inline-flex!important;align-items:center;justify-content:center;width:40px;height:40px;flex:0 0 40px;font-size:18px;line-height:1}
  .ai-study-page .study-composer #sendBtn{display:inline-flex;align-items:center;justify-content:center}
 }
+
+
+/* Explicit, high-priority controls for narrow mobile screens */
+.ai-study-page [hidden]{display:none!important}
+.ai-study-page .study-page-header{position:relative;z-index:5}
+.ai-study-page .study-header-settings{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:0 12px;border:1px solid #dce4ec;border-radius:11px;background:#fff;color:#173b62;font-size:13px;font-weight:700;white-space:nowrap;cursor:pointer}
+.ai-study-page .study-header-settings:hover{background:#f1f6fb;border-color:#bdccda}
+.ai-study-page .study-composer .study-mic-btn{display:inline-flex!important;visibility:visible!important;opacity:1!important;align-items:center;justify-content:center;min-width:40px;min-height:40px;flex:0 0 40px;position:relative;z-index:2}
+.ai-study-page .study-composer{display:flex!important;align-items:flex-end!important}
+@media(max-width:760px){
+ .ai-study-page .study-page-header{gap:6px!important;padding-left:10px!important;padding-right:10px!important}
+ .ai-study-page .study-page-heading{gap:7px!important;min-width:0;flex:1 1 auto}
+ .ai-study-page .study-page-heading p{display:none}
+ .ai-study-page .study-page-heading h1{font-size:15px!important;white-space:nowrap}
+ .ai-study-page .study-back-home{width:34px!important;height:36px!important;flex:0 0 34px!important}
+ .ai-study-page .study-header-settings{width:37px;height:37px;min-width:37px;padding:0;font-size:17px}
+ .ai-study-page .study-header-settings span{display:none}
+ .ai-study-page .study-mobile-menu{width:37px!important;height:37px!important;min-width:37px;flex:0 0 37px!important;display:inline-flex!important;visibility:visible!important}
+ .ai-study-page .study-composer .study-mic-btn{width:40px!important;height:40px!important;min-width:40px!important;flex:0 0 40px!important}
+}
