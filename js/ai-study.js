@@ -39,6 +39,8 @@
     input.value = "";
     input.focus();
   });
-  document.getElementById("newChatBtn").addEventListener("click", () => { resetWelcome(); input.value = ""; });
-  document.getElementById("clearChatBtn").addEventListener("click", () => { resetWelcome(); input.value = ""; });
+  const newChatButton = document.getElementById("newChatBtn");
+  const clearChatButton = document.getElementById("clearChatBtn");
+  if (newChatButton) newChatButton.addEventListener("click", () => { resetWelcome(); input.value = ""; });
+  if (clearChatButton) clearChatButton.addEventListener("click", () => { resetWelcome(); input.value = ""; });
 })();
