@@ -58,3 +58,41 @@
 .study-primary-nav .study-home-copy small{font-size:10px;color:#7a8794}
 .study-primary-nav .study-home-arrow{font-size:17px;color:#7a8794}
 @media(max-width:760px){.study-primary-nav .study-hub-home{margin-bottom:9px;padding:12px}.study-home-ai{width:40px;height:40px;flex-basis:40px}}
+
+/* Separate AI assistant page */
+.ai-assistant-nav{display:inline-flex!important;align-items:center;gap:7px;border-radius:10px!important;background:linear-gradient(135deg,#173b62,#24577e)!important;color:#fff!important;padding:10px 14px!important;box-shadow:0 4px 12px rgba(18,52,90,.16)}
+.ai-assistant-nav span{color:#f5c18d;font-size:16px}
+.ai-study-page{margin:0;background:#fff}
+.ai-study-page .study-app{min-height:100vh;border:0}
+.ai-study-page .study-sidebar{min-height:100vh}
+.ai-study-page .study-main{min-height:100vh}
+.study-page-header{min-height:102px;padding:19px clamp(18px,4vw,48px);display:flex;align-items:center;justify-content:space-between;gap:18px;border-bottom:1px solid #e9edf1;background:linear-gradient(115deg,#fff 0%,#f7f9fc 100%)}
+.study-page-heading{display:flex;align-items:center;gap:14px}
+.study-page-emblem{width:48px;height:48px;display:grid;place-items:center;border-radius:15px;background:#173b62;color:#f5c18d;font-size:25px;box-shadow:0 7px 18px rgba(18,52,90,.15)}
+.study-page-heading span{display:block;margin-bottom:4px;color:#b8793b;font-size:9px;letter-spacing:1.5px;font-weight:800}
+.study-page-heading h1{margin:0;color:#183653;font-size:clamp(20px,2.4vw,27px);letter-spacing:-.6px}
+.study-page-heading p{margin:4px 0 0;color:#7a8490;font-size:12px}
+.study-back-home{display:inline-flex;align-items:center;gap:8px;padding:10px 15px;border:1px solid #dce4ec;border-radius:10px;background:#fff;color:#173b62;text-decoration:none;font-size:12px;font-weight:700;transition:background .2s,border-color .2s,transform .2s}
+.study-back-home:hover{background:#f1f6fb;border-color:#bdccda;transform:translateY(-1px)}
+.study-back-home span{font-size:17px}
+.study-mobile-menu{display:none}
+.ai-study-page .study-conversation{min-height:400px}
+.ai-study-page .study-welcome{margin:7vh auto 0}
+.ai-study-page .study-welcome h2{font-size:clamp(26px,3vw,35px);color:#183653;letter-spacing:-1px;margin:0 0 12px}
+@media(max-width:760px){
+ .ai-assistant-nav{margin:5px 0}
+ .ai-study-page .study-app{min-height:100dvh}
+ .ai-study-page .study-sidebar{min-height:100dvh}
+ .ai-study-page .study-main{min-height:100dvh}
+ .study-page-header{min-height:88px;padding:13px 14px;gap:8px}
+ .study-page-emblem{width:41px;height:41px;flex:0 0 41px;border-radius:13px}
+ .study-page-heading{gap:10px;min-width:0}
+ .study-page-heading span{font-size:8px}
+ .study-page-heading h1{font-size:18px}
+ .study-page-heading p{font-size:10px}
+ .study-back-home{padding:8px 10px;font-size:0;gap:0}
+ .study-back-home span{font-size:20px}
+ .study-mobile-menu{display:none}
+ .ai-study-page .study-conversation-inner{padding-top:25px}
+ .ai-study-page .study-welcome{margin:5vh auto 0}
+}
