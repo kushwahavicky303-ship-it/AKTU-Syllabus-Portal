@@ -23,6 +23,7 @@
         <a href="index.html#resources"><span>▧</span> Study resources</a>
         <a href="pyqs.html"><span>▤</span> Previous papers</a>
       </nav>
+      <button class="study-settings-link" id="openStudySettings" type="button"><span>⚙</span><span><b>Settings</b><small>Preferences & voice</small></span><span class="study-settings-chevron">›</span></button>
       <div class="study-history">
         <div class="study-history-heading">Your chats</div>
         <div id="chatHistoryList" class="study-history-list"><p class="study-empty-history">Your conversations will appear here.</p></div>
@@ -58,13 +59,29 @@
       <div class="study-composer-area">
         <form id="chatForm" class="study-composer">
           <textarea id="questionInput" rows="1" maxlength="4000" placeholder="Message your study assistant..." aria-label="Message your study assistant" required></textarea>
+          <button class="study-mic-btn" id="micBtn" type="button" aria-label="Start voice input" title="Speak your message">♩</button>
           <button id="sendBtn" type="submit" aria-label="Send message"><span>↑</span></button>
         </form>
-        <p>AI responses will be available after the secure AI service is connected. Verify important academic information.</p>
+        <p id="voiceStatus" aria-live="polite">Voice input uses your browser speech recognition. AI replies need the secure AI service connection.</p>
       </div>
     </div>
     <div class="study-sidebar-backdrop" id="studySidebarBackdrop"></div>
   </main>
-  <script src="js/ai-study.js?v=separate-ai-page-1" defer></script>
+  <div class="study-settings-backdrop" id="studySettingsBackdrop" hidden></div>
+  <section class="study-settings-panel" id="studySettingsPanel" role="dialog" aria-modal="true" aria-labelledby="studySettingsTitle" hidden>
+    <header class="study-settings-header"><div><span>PERSONALIZE YOUR SPACE</span><h2 id="studySettingsTitle">Settings</h2><p>Manage your assistant experience.</p></div><button type="button" class="study-settings-close" id="closeStudySettings" aria-label="Close settings">×</button></header>
+    <div class="study-settings-content">
+      <section class="study-setting-group"><h3>Appearance</h3><label class="study-setting-row"><span><b>Theme</b><small>Choose how your study space looks</small></span><select id="studyTheme"><option value="light">Light</option><option value="dark">Dark</option><option value="system">System default</option></select></label></section>
+      <section class="study-setting-group"><h3>Voice & speech</h3>
+        <label class="study-setting-row"><span><b>Voice conversation mode</b><small>Prepare hands-free voice interaction</small></span><input id="voiceModeToggle" type="checkbox"></label>
+        <label class="study-setting-row"><span><b>Speak assistant replies</b><small>Read available AI responses aloud</small></span><input id="speakRepliesToggle" type="checkbox"></label>
+        <label class="study-setting-row"><span><b>Speech speed</b><small>Adjust spoken response speed</small></span><select id="speechRate"><option value="0.8">Slow</option><option value="1" selected>Normal</option><option value="1.2">Fast</option><option value="1.4">Faster</option></select></label>
+        <p class="study-settings-note">Microphone availability depends on browser support and permission. Continuous AI voice conversation will be enabled after the secure AI backend is connected.</p>
+      </section>
+      <section class="study-setting-group"><h3>Chat data</h3><button type="button" class="study-clear-chats" id="clearStudyChats">Clear all chat history</button><small class="study-settings-note">Chat history is currently stored in this browser on this device.</small></section>
+    </div>
+    <footer class="study-settings-footer"><button type="button" id="doneStudySettings">Done</button></footer>
+  </section>
+  <script src="js/ai-study.js?v=voice-settings-1" defer></script>
 </body>
 </html>
