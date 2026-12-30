@@ -30,6 +30,7 @@
   $("closeStudySidebar").addEventListener("click",()=>app.classList.remove("sidebar-open"));
   $("studySidebarBackdrop").addEventListener("click",()=>app.classList.remove("sidebar-open"));
   $("openStudySettings").addEventListener("click",openSettings);
+  $("headerOpenStudySettings").addEventListener("click",openSettings);
   $("closeStudySettings").addEventListener("click",closeSettings);
   $("doneStudySettings").addEventListener("click",closeSettings);
   $("studySettingsBackdrop").addEventListener("click",closeSettings);
